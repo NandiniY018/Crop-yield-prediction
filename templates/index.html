@@ -1,226 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Results</title>
+    <title>Visual Analysis - Crop Yield Prediction</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Plotly.js for Interactive Charts -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    
+    <!-- html2pdf for Report Downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { brand: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' } }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Google Translate Styles -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7fb;
-            color: #333;
-            padding: 20px;
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1 {
-            color: #4CAF50;
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 36px;
-        }
-
-        h2 {
-            color: #333;
-            font-size: 28px;
-            margin: 20px 0;
-            text-align: center;
-        }
-
-        h3 {
-            font-size: 20px;
-            color: #007BFF;
-            margin-bottom: 10px;
-        }
-
-        .form-container {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
-
-        .form-container select,
-        .form-container button {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
-
-        .form-container select:hover,
-        .form-container button:hover {
-            background-color: #4CAF50;
-            color: white;
-            border-color: #4CAF50;
-        }
-
-        .form-container button {
-            background-color: #007BFF;
-            color: white;
-            border: none;
-        }
-
-        .form-container select:focus,
-        .form-container button:focus {
-            outline: none;
-        }
-
-        .plot-container {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .plot-container img {
-            max-width: 90%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .plot-container img:hover {
-            transform: scale(1.05);
-        }
-
-        .plot-description {
-            margin-top: 10px;
-            font-size: 1.1em;
-            color: #555;
-        }
-
-        .prediction-list {
-            background-color: #ffffff;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
-            list-style-type: none;
-        }
-
-        .prediction-list li {
-            font-size: 18px;
-            margin-bottom: 10px;
-            color: #333;
-        }
-
-        .prediction-list li:nth-child(odd) {
-            background-color: #f7f7f7;
-            padding: 10px;
-            border-radius: 5px;
-        }
-
-        .prediction-list li:nth-child(even) {
-            background-color: #e8f5e9;
-            padding: 10px;
-            border-radius: 5px;
-        }
-
-        .no-plots {
-            text-align: center;
-            font-size: 18px;
-            color: #888;
-            margin-top: 20px;
-        }
-  .back-button {
-            display: inline-block;
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            text-align: center;
-            border-radius: 5px;
-            text-decoration: none;
-            margin-top: 20px;
-            font-size: 18px;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .back-button:hover {
-            background-color: #388e3c;
-            transform: translateY(-2px);
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-
-            .form-container {
-                padding: 15px;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-
-            h2 {
-                font-size: 24px;
-            }
-        }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link { display: none !important; }
+        .goog-te-gadget { color: transparent !important; }
+        #google_translate_element { display: none; }
     </style>
 </head>
-<body>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen pb-20">
 
-    <h1>Prediction Results</h1>
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold text-brand-800 tracking-tight">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                AgriPredict
+            </a>
+            <div class="flex items-center gap-4">
+                <!-- Language Selector -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-globe text-brand-600"></i> Language
+                    </button>
+                    <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+                        <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
+                        <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
+                        <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
+                        <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
+                        <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
+                        <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
+                    </div>
+                </div>
 
-    <div class="form-container">
-        <form method="POST" action="/predict">
-            <label for="category">Select Category for Prediction:</label>
-            <select name="category" id="category">
-                <option value="CropType">Crop Type</option>
-                <option value="Region">Region</option>
-                <option value="Season">Season</option>
-                <option value="SoilType">Soil Type</option>
-                <option value="Rainfall (mm)">Rainfall</option>
-                <option value="Temperature (°C)">Temperature</option>
-                <option value="FertilizerUsed (kg)">Fertilizer Used</option>
-                <option value="PesticidesUsed (kg)">Pesticides Used</option>
-            </select>
-            <button type="submit">Generate Plots</button>
-        </form>
-    </div>
-
-    {% if plot_images %}
-    <h2>Generated Plots</h2>
-    <div class="plot-container">
-        {% for i in range(plot_images|length) %}
-        <div>
-            <h3>Plot {{ i + 1 }}:</h3>
-            <img src="{{ plot_images[i] }}" alt="Plot {{ i + 1 }}" />
-            <p class="plot-description">{{ plot_descriptions[i] }}</p>
+                <a href="/" class="text-sm font-bold text-gray-600 hover:text-brand-700 transition-colors"><i class="fa-solid fa-arrow-left mr-1"></i> Back Home</a>
+            </div>
         </div>
-        {% endfor %}
-    </div>
-    {% else %}
-    <p class="no-plots">No plots available yet. Please select a category to generate plots.</p>
-    {% endif %}
+    </nav>
 
-    {% if prediction %}
-    <h2>Predicted Inventory Levels</h2>
-    <ul class="prediction-list">
-        {% for pred in prediction %}
-            <li>{{ pred }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-<center> <a href="/" class="back-button">Back to Home</a></center>
+    <main class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+        
+        <div class="mb-10 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">Interactive Visual Analysis</h1>
+            <p class="text-gray-500 max-w-2xl mx-auto font-medium">Explore agricultural trends with our interactive data visualizations. Select a variable to generate insights.</p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="bg-white rounded-[2rem] p-8 shadow-xl border border-gray-100 max-w-xl mx-auto mb-10">
+            <form method="POST" action="/predict" class="flex flex-col gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1.5">Select Analysis Variable</label>
+                    <div class="relative">
+                        <select name="category" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-gray-50 font-medium text-gray-700 appearance-none">
+                            <option value="CropType">Crop Type</option>
+                            <option value="Region">Region</option>
+                            <option value="Season">Season</option>
+                            <option value="SoilType">Soil Type</option>
+                            <option value="Rainfall (mm)">Rainfall</option>
+                            <option value="Temperature (°C)">Temperature</option>
+                            <option value="FertilizerUsed (kg)">Fertilizer Used</option>
+                            <option value="PesticidesUsed (kg)">Pesticides Used</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Generate Interactive Charts
+                </button>
+            </form>
+        </div>
+
+        {% if plotsJSON %}
+        <div class="flex justify-between items-end mb-6">
+            <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Analysis Results</h2>
+            <button onclick="downloadPDF()" class="bg-gray-900 hover:bg-black text-white font-bold py-2.5 px-5 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+            </button>
+        </div>
+
+        <div id="report-content" class="space-y-8">
+            {% for i in range(plotsJSON|length) %}
+            <div class="bg-white rounded-[2rem] p-6 md:p-8 shadow-lg border border-gray-100">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">{{ plot_descriptions[i] }}</h3>
+                <div class="w-full h-[500px]" id="plotly-chart-{{ i }}"></div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Render Plotly Charts using JS -->
+        <script>
+            // We pass the JSON list of plots to JS
+            const plotsData = {{ plotsJSON|safe }};
+            
+            plotsData.forEach((plotJsonStr, index) => {
+                const plotData = JSON.parse(plotJsonStr);
+                Plotly.newPlot(`plotly-chart-${index}`, plotData.data, plotData.layout, {responsive: true});
+            });
+            
+            // PDF Export functionality
+            function downloadPDF() {
+                const element = document.getElementById('report-content');
+                const opt = {
+                    margin:       0.5,
+                    filename:     'agripredict_visual_analysis.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2 },
+                    jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(element).save();
+            }
+        </script>
+        {% else %}
+        <div class="flex flex-col items-center justify-center bg-white rounded-[2rem] border border-gray-100 border-dashed p-12 text-center max-w-4xl mx-auto">
+            <div class="w-20 h-20 bg-brand-50 text-brand-300 rounded-full flex items-center justify-center text-4xl mb-6">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">No Charts Generated</h3>
+            <p class="text-gray-500 max-w-sm">Select a variable from the dropdown above to generate interactive Plotly visualizations.</p>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <!-- Hidden Google Translate Element & Scripts -->
+    <div id="google_translate_element"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,kn,ta,te,mr',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function changeLanguage(langCode) {
+            var select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>

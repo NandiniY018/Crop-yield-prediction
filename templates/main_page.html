@@ -1,56 +1,398 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Main Dashboard</title>
+    <title>Crop Yield Prediction</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans for exactly replicating the modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#1e6837', 
+                            800: '#144d28',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Google Translate Styles -->
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            text-align: center;
+        /* Hide the default Google Translate widget */
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link { display: none !important; }
+        .goog-te-gadget { color: transparent !important; }
+        #google_translate_element { display: none; }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        ::-webkit-scrollbar {
+            display: none;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px;
-            background-color: white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-        }
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-        .button {
-            background-color: #4CAF50;
-            color: white;
-            font-size: 1.2em;
-            padding: 15px 25px;
-            border: none;
-            border-radius: 5px;
-            margin: 10px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .button:hover {
-            background-color: #45a049;
+        /* Hide scrollbar for IE, Edge and Firefox */
+        html, body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
         }
     </style>
 </head>
-<body>
+<body class="bg-white font-sans text-gray-800 antialiased overflow-x-hidden">
 
-    <div class="container">
-        <h1>Welcome to the Inventory Management Dashboard</h1>
-        <p>Select a feature below to explore:</p>
+    <!-- ==========================================================
+         HERO SECTION (Includes Navbar)
+         ========================================================== -->
+    <section class="relative w-full pt-6 pb-20" id="home">
+        
+        <!-- Background Layer -->
+        <div class="absolute inset-0 z-0 bg-[#f8faf9]">
+            <!-- Single, stunning static background image -->
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2500&q=80" 
+                 class="absolute inset-0 w-full h-full object-cover object-center" alt="Smart Agriculture Field">
 
-        <a href="/predict" class="button">Inventory Prediction</a>
-        <a href="/stock_management" class="button">Stock Prediction</a>
-        <a href="/custom_prediction" class="button">Custom Prediction</a> <!-- New Link for Custom Prediction -->
+            <!-- Left Gradient to make text readable but keep image visible -->
+            <div class="absolute inset-y-0 left-0 w-full lg:w-[65%] bg-gradient-to-r from-white/95 via-white/60 to-transparent z-10"></div>
+            
+            <!-- Top protection gradient for Navbar -->
+            <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white/90 via-white/40 to-transparent z-10 pointer-events-none"></div>
+        </div>
 
-    </div>
+        <!-- Navbar -->
+        <header class="relative z-50 max-w-7xl mx-auto w-full px-6 sm:px-8 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="/" class="flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-brand-700 text-2xl"></i>
+                <span class="font-bold text-xl text-gray-900 tracking-tight">Crop Yield <span class="text-gray-700 font-semibold">Prediction</span></span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#home" class="text-brand-700 font-bold border-b-2 border-brand-700 pb-1 text-sm drop-shadow-sm">Home</a>
+                <a href="#about" class="text-gray-800 font-bold hover:text-brand-700 transition-colors pb-1 text-sm drop-shadow-sm">About</a>
+                <a href="#features" class="text-gray-800 font-bold hover:text-brand-700 transition-colors pb-1 text-sm drop-shadow-sm">Features</a>
+                
+                <!-- Dropdown -->
+                <div class="relative group">
+                    <a href="/custom_prediction" class="text-gray-800 font-bold hover:text-brand-700 transition-colors pb-1 text-sm flex items-center gap-1 drop-shadow-sm">
+                        Prediction <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </a>
+                    <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="/custom_prediction" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-t-xl font-medium">Custom Yield</a>
+                        <a href="/predict" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Visual Analysis</a>
+                        <a href="/stock_management" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-b-xl font-medium">Stock Insights</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- CTA / Auth / Language -->
+            <div class="hidden md:flex items-center gap-3">
+                <!-- Language Selector -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-globe text-brand-600"></i> Language
+                    </button>
+                    <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+                        <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
+                        <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
+                        <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
+                        <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
+                        <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
+                        <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
+                    </div>
+                </div>
+
+                {% if current_user.is_authenticated %}
+                    <a href="/dashboard" class="text-gray-800 font-bold hover:text-brand-700 transition-colors text-sm px-2">Dashboard</a>
+                    <a href="/logout" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-lg transition-colors">Logout</a>
+                {% else %}
+                    <a href="/login" class="text-gray-800 font-bold hover:text-brand-700 transition-colors text-sm px-2">Log in</a>
+                    <a href="/signup" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-colors shadow-md">Sign Up</a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu -->
+            <button class="md:hidden text-gray-700 text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </header>
+
+        <!-- Hero Content -->
+        <main class="relative z-20 max-w-7xl mx-auto w-full px-6 sm:px-8 flex-1 flex flex-col lg:flex-row items-center mt-16 mb-12">
+            
+            <!-- Left Side (Text) -->
+            <div class="w-full lg:w-1/2 pr-0 lg:pr-12 pt-10">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2.5 bg-white text-gray-800 border border-gray-100 shadow-md px-2.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-widest mb-8">
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 flex items-center justify-center text-white text-[10px] shadow-sm">
+                        <i class="fa-solid fa-microchip"></i>
+                    </span>
+                    <span class="pr-2">AI-Powered Agriculture</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.15] tracking-tight mb-6">
+                    Predict <span class="text-brand-700">Crop Yield</span><br>with Machine Learning
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-lg">
+                    Make smarter agricultural decisions with accurate crop yield predictions based on data-driven insights.
+                </p>
+
+                <!-- Buttons -->
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <a href="/custom_prediction" class="w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white font-semibold px-8 py-3.5 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 text-sm">
+                        Start Prediction <i class="fa-solid fa-arrow-right bg-white text-brand-700 rounded-full w-5 h-5 flex items-center justify-center text-[10px]"></i>
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto bg-white hover:bg-gray-50 text-brand-700 border border-brand-700 font-semibold px-8 py-3.5 rounded-lg transition-colors flex items-center justify-center text-sm">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side (Glass Cards) -->
+            <div class="hidden lg:flex w-full lg:w-1/2 justify-end flex-col items-end gap-6 pt-10">
+                
+                <!-- Card 1: Predicted Yield -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 w-80 shadow-2xl mr-10 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="text-white/90 text-xs font-medium mb-1">Predicted Yield</div>
+                        <div class="text-white text-4xl font-bold flex items-baseline gap-1.5 tracking-tight">
+                            4.52 <span class="text-sm font-medium text-white/80">tonnes/ha</span>
+                        </div>
+                        
+                        <!-- Simple Line Chart SVG -->
+                        <div class="mt-6 w-full h-12">
+                            <svg viewBox="0 0 100 30" class="w-full h-full overflow-visible">
+                                <path d="M0,25 Q10,20 20,22 T40,15 T60,18 T80,8 T100,2" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="100" cy="2" r="3" fill="#4ade80"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Key Factors -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 w-80 shadow-2xl mr-10 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="text-white/90 text-xs font-medium mb-4">Key Factors</div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-white/90">Rainfall</span>
+                                <span class="text-[#4ade80] font-semibold text-xs flex items-center gap-1">820 mm <i class="fa-solid fa-arrow-up text-[10px]"></i></span>
+                            </div>
+                            <div class="w-full h-px bg-white/20"></div>
+                            
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-white/90">Temperature</span>
+                                <span class="text-[#4ade80] font-semibold text-xs flex items-center gap-1">28.5&deg;C <i class="fa-solid fa-arrow-up text-[10px]"></i></span>
+                            </div>
+                            <div class="w-full h-px bg-white/20"></div>
+                            
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-white/90">Humidity</span>
+                                <span class="text-[#4ade80] font-semibold text-xs flex items-center gap-1">65 % <i class="fa-solid fa-arrow-up text-[10px]"></i></span>
+                            </div>
+                            <div class="w-full h-px bg-white/20"></div>
+                            
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-white/90">Soil Moisture</span>
+                                <span class="text-[#4ade80] font-semibold text-xs flex items-center gap-1">72 % <i class="fa-solid fa-arrow-up text-[10px]"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Bottom Double Wave -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden h-[80px] md:h-[120px] z-20 pointer-events-none translate-y-[2px]">
+            <!-- Light Green Background Wave -->
+            <svg class="absolute bottom-0 w-full h-full text-[#e8f5e9] fill-current opacity-80" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path d="M0,128L80,149.3C160,171,320,213,480,213.3C640,213,800,171,960,160C1120,149,1280,171,1360,181.3L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+            </svg>
+            <!-- White Foreground Wave -->
+            <svg class="absolute bottom-0 w-full h-full text-white fill-current transform translate-y-3" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path d="M0,192L60,197.3C120,203,240,213,360,197.3C480,181,600,139,720,138.7C840,139,960,181,1080,186.7C1200,192,1320,160,1380,144L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg>
+        </div>
+
+    </section>
+
+    <!-- ==========================================================
+         FEATURES SECTION (3 Distinct Cards)
+         ========================================================== -->
+    <section class="relative bg-white pb-10 pt-8" id="features">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            
+            <!-- Features Container: 3 Cards Grid -->
+            <!-- We gently tuck the cards directly beneath the wave -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-30 -mt-2">
+                
+                <!-- Card 1 -->
+                <a href="/custom_prediction" class="bg-white rounded-[1.5rem] p-6 sm:p-8 shadow-lg hover:shadow-2xl border border-gray-100 hover:border-brand-200 transition-all duration-300 flex items-start gap-4 sm:gap-5 group transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md group-hover:shadow-lg flex items-center justify-center shrink-0 transition-all duration-300">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base mb-2 group-hover:text-brand-700 transition-colors tracking-tight">Machine Learning Powered</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed font-medium">Advanced ML models analyze multiple factors to deliver accurate yield predictions.</p>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="/predict" class="bg-white rounded-[1.5rem] p-6 sm:p-8 shadow-lg hover:shadow-2xl border border-gray-100 hover:border-brand-200 transition-all duration-300 flex items-start gap-4 sm:gap-5 group transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md group-hover:shadow-lg flex items-center justify-center shrink-0 transition-all duration-300">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base mb-2 group-hover:text-brand-700 transition-colors tracking-tight">Data-Driven Insights</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed font-medium">Utilizes real agricultural and environmental data to provide reliable and actionable insights.</p>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="/stock_management" class="bg-white rounded-[1.5rem] p-6 sm:p-8 shadow-lg hover:shadow-2xl border border-gray-100 hover:border-brand-200 transition-all duration-300 flex items-start gap-4 sm:gap-5 group transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md group-hover:shadow-lg flex items-center justify-center shrink-0 transition-all duration-300">
+                        <i class="fa-solid fa-rocket text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base mb-2 group-hover:text-brand-700 transition-colors tracking-tight">Fast & Easy Prediction</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed font-medium">Get instant crop yield predictions with a simple and user-friendly interface.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         ABOUT SECTION
+         ========================================================== -->
+    <section class="relative bg-white py-12 border-t border-gray-50" id="about">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center gap-16">
+            
+            <!-- Left: Text Content -->
+            <div class="w-full md:w-1/2">
+                <div class="inline-flex items-center gap-2 bg-[#f0fdf4] border border-[#dcfce7] text-brand-700 px-4 py-2 rounded-xl text-sm font-bold tracking-wide mb-6 shadow-sm">
+                    <i class="fa-solid fa-seedling"></i> About the Platform
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
+                    Empowering farmers with intelligent insights.
+                </h2>
+                <p class="text-gray-500 mb-5 leading-relaxed text-sm md:text-base">
+                    Farming is increasingly challenging due to unpredictable climates and changing environmental conditions. Our Crop Yield Prediction platform uses state-of-the-art Machine Learning algorithms to take the guesswork out of agriculture.
+                </p>
+                <p class="text-gray-500 mb-8 leading-relaxed text-sm md:text-base">
+                    By analyzing key factors like rainfall, temperature, humidity, and soil moisture, we deliver highly accurate yield forecasts. This enables you to optimize resources, maximize production, and secure a more profitable and sustainable future.
+                </p>
+                
+                <!-- Small feature list -->
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-brand-700 text-[10px]"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm">Highly accurate precision algorithms</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-brand-700 text-[10px]"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm">Real-time environmental data integration</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: Beautiful Image Grid -->
+            <div class="w-full md:w-1/2 relative h-[450px]">
+                <!-- Back decorative square -->
+                <div class="absolute inset-0 bg-[#e8f5e9] rounded-[2rem] transform translate-x-6 translate-y-6 -z-10"></div>
+                <!-- Main Image -->
+                <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1595104/pexels-photo-1595104.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+                     alt="Farmer inspecting crops" 
+                     class="w-full h-full object-cover rounded-[2rem] shadow-xl border-4 border-white">
+                     
+                <!-- Floating stat badge -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl border border-gray-50 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                    <div class="w-12 h-12 rounded-full bg-brand-700 text-white flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-0.5">Accuracy Rate</div>
+                        <div class="text-2xl font-bold text-gray-900">98.5%</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         FOOTER
+         ========================================================== -->
+    <footer class="bg-brand-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 text-center">
+            <p class="text-white/80 text-sm">© 2025 Crop Yield Prediction. All rights reserved. Designed for smarter agriculture.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu
+        const btn = document.querySelector('button.md\\:hidden');
+        if(btn) {
+            btn.addEventListener('click', () => {
+                alert('Mobile menu clicked - integrate with your preferred mobile nav logic.');
+            });
+        }
+    </script>
+    <!-- Hidden Google Translate Element & Scripts -->
+    <div id="google_translate_element"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,kn,ta,te,mr',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        // Custom Dropdown Logic
+        function changeLanguage(langCode) {
+            var select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>

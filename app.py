@@ -1,199 +1,180 @@
 # === Import necessary libraries ===
-from flask import Flask, render_template, request  # Flask for web framework and HTML rendering
-import pandas as pd  # For data manipulation and CSV reading
-import matplotlib.pyplot as plt  # For creating plots
-import seaborn as sns  # High-level plotting API built on top of matplotlib
-from sklearn.linear_model import LinearRegression  # Linear regression model for predictions
-import numpy as np  # For numerical operations
-import joblib  # For saving/loading trained ML models
-import os  # File and directory operations
+from flask import Flask, render_template, request, redirect, url_for, flash
+import pandas as pd
+import numpy as np
+import joblib
+import os
+import json
+
+# Advanced Features Imports
+import plotly
+import plotly.express as px
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from werkzeug.security import generate_password_hash, check_password_hash
+from sklearn.linear_model import LinearRegression
 
 # === Initialize Flask app ===
 app = Flask(__name__)
+app.config['SECRET_KEY'] = 'super-secret-key-for-crop-yield'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# === Load the dataset from CSV file ===
+# === Initialize Database and Login ===
+db = SQLAlchemy(app)
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
+
+# === Database Models ===
+class User(UserMixin, db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150))
+    email = db.Column(db.String(150), unique=True)
+    password = db.Column(db.String(150))
+    # Relationship to history
+    history = db.relationship('PredictionHistory', backref='user', lazy=True)
+
+class PredictionHistory(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    crop_type = db.Column(db.String(100))
+    region = db.Column(db.String(100))
+    predicted_yield = db.Column(db.Float)
+    demand = db.Column(db.Float)
+    status = db.Column(db.String(50))
+    date = db.Column(db.DateTime, default=db.func.current_timestamp())
+
+# Create Database Tables
+with app.app_context():
+    db.create_all()
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+# === Load the dataset and Train Model ===
 data = pd.read_csv('a.csv')
 
-# === Convert categorical variables to numerical codes ===
-# Save the original categories for dropdowns or decoding
 crop_type_mapping = data['CropType'].astype('category').cat.categories.tolist()
 region_mapping = data['Region'].astype('category').cat.categories.tolist()
 season_mapping = data['Season'].astype('category').cat.categories.tolist()
 soil_type_mapping = data['SoilType'].astype('category').cat.categories.tolist()
 
-# Replace categorical text with numeric codes for ML model training
 data['CropType'] = data['CropType'].astype('category').cat.codes
 data['Region'] = data['Region'].astype('category').cat.codes
 data['Season'] = data['Season'].astype('category').cat.codes
 data['SoilType'] = data['SoilType'].astype('category').cat.codes
 
-# === Define features (X) and target variable (y) ===
 X = data[['CropType', 'Region', 'Season', 'SoilType', 'Rainfall (mm)', 'Temperature (°C)',
           'FertilizerUsed (kg)', 'PesticidesUsed (kg)']]
 y = data['InventoryLevel (kg)']
 
-# === Train Linear Regression Model ===
 model = LinearRegression()
 model.fit(X, y)
 
-# === Save trained model to disk if not already saved ===
 model_filename = 'inventory_prediction_model.pkl'
 if not os.path.exists(model_filename):
-    joblib.dump(model, model_filename)  # Save model using joblib
+    joblib.dump(model, model_filename)
 
-# === Generate plots and predictions based on user-selected category ===
-def generate_plots(category):
+# === Helper Function: Generate Interactive Plotly Charts ===
+def generate_plotly_charts(category):
     prediction_data = X.copy()
-    prediction_data[category] = prediction_data[category] + 1  # Modify the selected feature
-    prediction = model.predict(prediction_data).tolist()  # Predict and convert to list
+    prediction_data[category] = prediction_data[category] + 1
+    prediction = model.predict(prediction_data).tolist()
 
-    plot_images = []
-    plot_descriptions = []
+    plots = []
+    descriptions = []
 
     # Plot 1: Inventory vs Rainfall
-    plt.figure(figsize=(8, 6))
-    sns.scatterplot(x=data['Rainfall (mm)'], y=data['InventoryLevel (kg)'])
-    plt.title('Inventory vs Rainfall')
-    plot_path = 'static/images/inventory_vs_rainfall.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-    plot_descriptions.append("This plot shows how rainfall impacts inventory levels.")
+    fig1 = px.scatter(data, x='Rainfall (mm)', y='InventoryLevel (kg)', title='Inventory vs Rainfall',
+                      trendline="ols", color_discrete_sequence=['#4CAF50'])
+    plots.append(json.dumps(fig1, cls=plotly.utils.PlotlyJSONEncoder))
+    descriptions.append("This interactive plot shows how rainfall impacts inventory levels. Hover over points for details.")
 
     # Plot 2: Inventory vs Temperature
-    plt.figure(figsize=(8, 6))
-    sns.scatterplot(x=data['Temperature (°C)'], y=data['InventoryLevel (kg)'])
-    plt.title('Inventory vs Temperature')
-    plot_path = 'static/images/inventory_vs_temp.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-    plot_descriptions.append("This plot shows the relationship between temperature and inventory.")
+    fig2 = px.scatter(data, x='Temperature (°C)', y='InventoryLevel (kg)', title='Inventory vs Temperature',
+                      trendline="ols", color_discrete_sequence=['#ff9800'])
+    plots.append(json.dumps(fig2, cls=plotly.utils.PlotlyJSONEncoder))
+    descriptions.append("This interactive plot shows the relationship between temperature and inventory.")
 
     # Plot 3: Demand Forecast vs Inventory
-    plt.figure(figsize=(8, 6))
-    sns.lineplot(x=data['DemandForecast (kg)'], y=data['InventoryLevel (kg)'])
-    plt.title('Demand Forecast vs Inventory')
-    plot_path = 'static/images/demand_vs_inventory.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-    plot_descriptions.append("This line graph shows how inventory corresponds with forecasted demand.")
+    fig3 = px.line(data.sort_values('DemandForecast (kg)'), x='DemandForecast (kg)', y='InventoryLevel (kg)', 
+                   title='Demand Forecast vs Inventory', markers=True)
+    plots.append(json.dumps(fig3, cls=plotly.utils.PlotlyJSONEncoder))
+    descriptions.append("This interactive line graph shows how inventory corresponds with forecasted demand.")
 
-    # Plot 4: Correlation Heatmap
-    plt.figure(figsize=(10, 8))
-    corr_matrix = data.corr()
-    sns.heatmap(corr_matrix, annot=True, cmap='coolwarm')
-    plt.title('Correlation Heatmap')
-    plot_path = 'static/images/corr_heatmap.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-    plot_descriptions.append("This heatmap shows correlation between all numeric features.")
+    return plots, descriptions, prediction
 
-    # Plot 5: Predicted vs Actual Inventory
-    plt.figure(figsize=(8, 6))
-    plt.scatter(data['InventoryLevel (kg)'], prediction)
-    plt.plot([min(data['InventoryLevel (kg)']), max(data['InventoryLevel (kg)'])],
-             [min(prediction), max(prediction)], color='red')
-    plt.title('Predicted vs Actual Inventory Level')
-    plot_path = 'static/images/predicted_vs_actual.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-    plot_descriptions.append("This plot shows the accuracy of model predictions.")
+# === Helper Function: AI Recommendations ===
+def analyze_recommendations(crop_type, soil_type, rainfall, temperature):
+    recs = []
+    # Simple rule-based recommendations for demonstration
+    if rainfall < 50:
+        recs.append("⚠️ Low Rainfall Detected: Ensure highly efficient drip irrigation is active to prevent yield loss.")
+    if temperature > 35:
+        recs.append("🔥 High Heat: Apply anti-transpirants to reduce water loss from leaves and monitor for heat stress.")
+    
+    # Fertilizer based on soil
+    if 'Sandy' in soil_type:
+        recs.append("🧪 Soil Type (Sandy): Requires frequent, light applications of Nitrogen fertilizer to prevent leaching.")
+    elif 'Clay' in soil_type:
+        recs.append("🧪 Soil Type (Clay): High nutrient retention. Use standard NPK dosage, avoid over-fertilizing.")
+    else:
+        recs.append("🧪 Soil Analysis: Maintain balanced NPK application based on regular seasonal soil tests.")
+        
+    return recs
 
-    return plot_images, plot_descriptions, prediction
+# === Routes ===
 
-# === Main route (index) ===
-@app.route('/', methods=['GET', 'POST'])
-def index():
-    category = None
-    plot_images = []
-    plot_descriptions = []
-    prediction = None
+@app.route('/')
+def main_page():
+    return render_template('main_page.html')
 
-    if request.method == 'POST':
-        category = request.form.get('category')
-        plot_images, plot_descriptions, prediction = generate_plots(category)
-
-    return render_template('main_page.html', plot_images=plot_images,
-                           plot_descriptions=plot_descriptions,
-                           category=category, prediction=prediction)
-
-# === Alternative prediction route ===
 @app.route('/predict', methods=['GET', 'POST'])
 def predict():
     category = None
-    plot_images = []
+    plotsJSON = []
     plot_descriptions = []
     prediction = None
 
     if request.method == 'POST':
         category = request.form.get('category')
-        plot_images, plot_descriptions, prediction = generate_plots(category)
+        if category:
+            plotsJSON, plot_descriptions, prediction = generate_plotly_charts(category)
 
-    return render_template('index.html', plot_images=plot_images,
+    return render_template('index.html', plotsJSON=plotsJSON,
                            plot_descriptions=plot_descriptions,
                            category=category, prediction=prediction)
 
-# === Route for stock management visualization ===
-def generate_stock_management_plots():
-    model = joblib.load(model_filename)  # Load trained model
-    prediction = model.predict(X)  # Predict on entire dataset
+@app.route('/stock_management', methods=['GET'])
+def stock_management():
+    model_sm = joblib.load(model_filename)
+    prediction = model_sm.predict(X)
+    
+    # Generate Plotly Chart for Stock
+    fig = px.scatter(x=data['DemandForecast (kg)'], y=data['InventoryLevel (kg)'], 
+                     title="Stock Overview: Demand vs Inventory",
+                     labels={'x':'Demand Forecast (kg)', 'y':'Inventory Level (kg)'},
+                     color=data['CropType'].astype(str))
+    stock_plot_json = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
 
-    plot_images = []
-
-    # Inventory vs Rainfall
-    plt.figure(figsize=(8, 6))
-    sns.scatterplot(x=data['Rainfall (mm)'], y=data['InventoryLevel (kg)'])
-    plt.title('Inventory vs Rainfall')
-    plot_path = 'static/images/inventory_vs_rainfall.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-
-    # Inventory vs Temperature
-    plt.figure(figsize=(8, 6))
-    sns.scatterplot(x=data['Temperature (°C)'], y=data['InventoryLevel (kg)'])
-    plt.title('Inventory vs Temperature')
-    plot_path = 'static/images/inventory_vs_temp.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-
-    # Predicted vs Actual
-    plt.figure(figsize=(8, 6))
-    plt.scatter(data['InventoryLevel (kg)'], prediction)
-    plt.plot([min(data['InventoryLevel (kg)']), max(data['InventoryLevel (kg)'])],
-             [min(prediction), max(prediction)], color='red')
-    plt.title('Predicted vs Actual Inventory Level')
-    plot_path = 'static/images/predicted_vs_actual.png'
-    plt.savefig(plot_path)
-    plot_images.append(plot_path)
-
-    # Generate insights
     insights = []
     low_inventory_items = data[data['InventoryLevel (kg)'] < data['DemandForecast (kg)']]
     if not low_inventory_items.empty:
-        for _, row in low_inventory_items.iterrows():
-            item_name = row['CropType']
-            inventory_level = row['InventoryLevel (kg)']
-            demand_forecast = row['DemandForecast (kg)']
-            insights.append(f"Item {item_name} (Inventory Level: {inventory_level} kg) is running low. Demand Forecast: {demand_forecast} kg.")
+        insights.append(f"{len(low_inventory_items)} items are currently running low compared to forecasted demand.")
     else:
         insights.append("All items have sufficient stock compared to forecasted demand.")
 
-    return plot_images, insights
+    return render_template('stock_management.html', stock_plot_json=stock_plot_json, insights=insights)
 
-@app.route('/stock_management', methods=['GET'])
-def stock_management():
-    plot_images, insights = generate_stock_management_plots()
-    return render_template('stock_management.html', plot_images=plot_images, insights=insights)
-
-# === Custom prediction route (user inputs) ===
 @app.route('/custom_prediction', methods=['GET', 'POST'])
 def custom_prediction():
     prediction = None
     demand = None
     stock_status = None
     error_message = None
-    explanation = None
+    recommendations = []
 
-    # Dropdown values for the form
     crop_types = crop_type_mapping
     regions = region_mapping
     seasons = season_mapping
@@ -210,57 +191,90 @@ def custom_prediction():
             fertilizer_used = float(request.form.get('FertilizerUsed'))
             pesticides_used = float(request.form.get('PesticidesUsed'))
 
-            # Convert inputs to model-readable format
             crop_type_code = crop_types.index(crop_type)
             region_code = regions.index(region)
             season_code = seasons.index(season)
             soil_type_code = soil_types.index(soil_type)
 
-            # Prepare input for inventory model
             prediction_data = np.array([[crop_type_code, region_code, season_code, soil_type_code,
                                          rainfall, temperature, fertilizer_used, pesticides_used]])
             prediction = model.predict(prediction_data)[0]
 
-            # === FIX: Proper Demand Calculation ===
             demand = (rainfall * 1.5) + (temperature * 2)
 
-            # === Debugging logs ===
-            print(f"[DEBUG] Inputs → Rainfall: {rainfall}, Temperature: {temperature}")
-            print(f"[DEBUG] Calculated Demand: {demand}")
-            print(f"[DEBUG] Predicted Inventory: {prediction}")
-
-            # Determine stock status
             if prediction < demand:
                 stock_status = "Understock"
             elif prediction > demand:
                 stock_status = "Overstock"
             else:
                 stock_status = "Optimal Stock"
+            
+            recommendations = analyze_recommendations(crop_type, soil_type, rainfall, temperature)
 
-            explanation = generate_explanation(crop_type, region, season, soil_type,
-                                               rainfall, temperature, fertilizer_used, pesticides_used)
+            # Save to history if user is logged in
+            if current_user.is_authenticated:
+                hist = PredictionHistory(user_id=current_user.id, crop_type=crop_type, 
+                                         region=region, predicted_yield=prediction, 
+                                         demand=demand, status=stock_status)
+                db.session.add(hist)
+                db.session.commit()
 
         except Exception as e:
             error_message = f"An error occurred: {e}"
 
     return render_template('custom_prediction.html', prediction=prediction, demand=demand,
-                           stock_status=stock_status, explanation=explanation,
-                           error_message=error_message, crop_types=crop_types,
-                           regions=regions, seasons=seasons, soil_types=soil_types)
+                           stock_status=stock_status, error_message=error_message, crop_types=crop_types,
+                           regions=regions, seasons=seasons, soil_types=soil_types,
+                           recommendations=recommendations)
 
-# === Generate scientific explanation for inputs ===
-def generate_explanation(crop_type, region, season, soil_type, rainfall, temperature, fertilizer_used, pesticides_used):
-    explanation = f"Based on your inputs, the predicted inventory level is calculated as follows:\n\n"
-    explanation += f"1. **Crop Type ({crop_type})** affects input requirements.\n"
-    explanation += f"2. **Region ({region})** impacts weather, pests, and soil fertility.\n"
-    explanation += f"3. **Season ({season})** influences water needs and crop cycles.\n"
-    explanation += f"4. **Soil Type ({soil_type})** determines water retention and nutrient levels.\n"
-    explanation += f"5. **Rainfall ({rainfall} mm)** affects irrigation needs.\n"
-    explanation += f"6. **Temperature ({temperature} °C)** impacts crop metabolism.\n"
-    explanation += f"7. **Fertilizer Used ({fertilizer_used} kg)** boosts growth if applied properly.\n"
-    explanation += f"8. **Pesticides Used ({pesticides_used} kg)** protect crops from yield-reducing pests.\n"
-    return explanation
 
-# === Run the app ===
+
+# === Authentication Routes ===
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        user = User.query.filter_by(email=email).first()
+        if user and check_password_hash(user.password, password):
+            login_user(user, remember=True)
+            return redirect(url_for('dashboard'))
+        else:
+            flash('Login unsuccessful. Please check email and password.', 'error')
+    return render_template('login.html')
+
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if request.method == 'POST':
+        email = request.form.get('email')
+        name = request.form.get('name')
+        password = request.form.get('password')
+        
+        user = User.query.filter_by(email=email).first()
+        if user:
+            flash('Email address already exists', 'error')
+            return redirect(url_for('signup'))
+            
+        new_user = User(email=email, name=name, password=generate_password_hash(password, method='scrypt'))
+        db.session.add(new_user)
+        db.session.commit()
+        
+        login_user(new_user)
+        return redirect(url_for('dashboard'))
+        
+    return render_template('signup.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('main_page'))
+
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    history = PredictionHistory.query.filter_by(user_id=current_user.id).order_by(PredictionHistory.date.desc()).all()
+    return render_template('dashboard.html', history=history)
+
 if __name__ == '__main__':
     app.run(debug=True)

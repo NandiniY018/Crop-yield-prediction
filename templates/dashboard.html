@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Crop Yield Prediction</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { brand: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' } }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Google Translate Styles -->
+    <style>
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link { display: none !important; }
+        .goog-te-gadget { color: transparent !important; }
+        #google_translate_element { display: none; }
+    </style>
+</head>
+<body class="bg-brand-50 font-sans text-gray-800 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold text-brand-800 tracking-tight">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                AgriPredict
+            </a>
+            <div class="flex items-center gap-6">
+                <!-- Language Selector -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-globe text-brand-600"></i> Language
+                    </button>
+                    <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+                        <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
+                        <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
+                        <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
+                        <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
+                        <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
+                        <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
+                    </div>
+                </div>
+
+                <span class="text-sm font-semibold text-gray-600">Welcome, {{ current_user.name }}</span>
+                <a href="/logout" class="text-sm font-bold text-red-600 hover:text-red-700 transition-colors">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-6 sm:px-8 py-12">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight mb-2">Your Dashboard</h1>
+                <p class="text-gray-500 font-medium">Track and analyze your past crop yield predictions.</p>
+            </div>
+            <a href="/custom_prediction" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> New Prediction
+            </a>
+        </div>
+
+        <div class="bg-white rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden">
+            {% if history %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider font-bold border-b border-gray-100">
+                            <th class="py-4 px-6">Date</th>
+                            <th class="py-4 px-6">Crop Type</th>
+                            <th class="py-4 px-6">Region</th>
+                            <th class="py-4 px-6">Predicted Yield (kg)</th>
+                            <th class="py-4 px-6">Forecasted Demand (kg)</th>
+                            <th class="py-4 px-6">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm font-medium text-gray-700 divide-y divide-gray-50">
+                        {% for record in history %}
+                        <tr class="hover:bg-brand-50/50 transition-colors">
+                            <td class="py-4 px-6 whitespace-nowrap">{{ record.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-gray-100 text-gray-700 py-1 px-3 rounded-full text-xs">{{ record.crop_type }}</span>
+                            </td>
+                            <td class="py-4 px-6">{{ record.region }}</td>
+                            <td class="py-4 px-6 font-bold text-brand-700">{{ "%.2f"|format(record.predicted_yield) }}</td>
+                            <td class="py-4 px-6">{{ "%.2f"|format(record.demand) }}</td>
+                            <td class="py-4 px-6">
+                                {% if record.status == 'Optimal Stock' %}
+                                    <span class="text-green-600 bg-green-50 py-1 px-3 rounded-full text-xs font-bold border border-green-200"><i class="fa-solid fa-check mr-1"></i> Optimal</span>
+                                {% elif record.status == 'Understock' %}
+                                    <span class="text-red-600 bg-red-50 py-1 px-3 rounded-full text-xs font-bold border border-red-200"><i class="fa-solid fa-arrow-down mr-1"></i> Understock</span>
+                                {% else %}
+                                    <span class="text-yellow-600 bg-yellow-50 py-1 px-3 rounded-full text-xs font-bold border border-yellow-200"><i class="fa-solid fa-arrow-up mr-1"></i> Overstock</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-12 text-center flex flex-col items-center justify-center">
+                <div class="w-20 h-20 bg-brand-50 text-brand-500 rounded-full flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No predictions yet</h3>
+                <p class="text-gray-500 max-w-sm mb-6">You haven't run any crop yield predictions yet. Start your first prediction to see history here.</p>
+                <a href="/custom_prediction" class="text-brand-600 font-bold hover:text-brand-700">Run a prediction <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Hidden Google Translate Element & Scripts -->
+    <div id="google_translate_element"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,kn,ta,te,mr',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function changeLanguage(langCode) {
+            var select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
