@@ -826,27 +826,39 @@ def compare():
     df_a = raw_data[raw_data['Region'] == region_a]
     df_b = raw_data[raw_data['Region'] == region_b]
 
+    yield_a = 0 if pd.isna(df_a['InventoryLevel (kg)'].mean()) else df_a['InventoryLevel (kg)'].mean()
+    demand_a = 0 if pd.isna(df_a['DemandForecast (kg)'].mean()) else df_a['DemandForecast (kg)'].mean()
+    rain_a = 0 if pd.isna(df_a['Rainfall (mm)'].mean()) else df_a['Rainfall (mm)'].mean()
+    temp_a = 0 if pd.isna(df_a['Temperature (°C)'].mean()) else df_a['Temperature (°C)'].mean()
+    fert_a = 0 if pd.isna(df_a['FertilizerUsed (kg)'].mean()) else df_a['FertilizerUsed (kg)'].mean()
+
+    yield_b = 0 if pd.isna(df_b['InventoryLevel (kg)'].mean()) else df_b['InventoryLevel (kg)'].mean()
+    demand_b = 0 if pd.isna(df_b['DemandForecast (kg)'].mean()) else df_b['DemandForecast (kg)'].mean()
+    rain_b = 0 if pd.isna(df_b['Rainfall (mm)'].mean()) else df_b['Rainfall (mm)'].mean()
+    temp_b = 0 if pd.isna(df_b['Temperature (°C)'].mean()) else df_b['Temperature (°C)'].mean()
+    fert_b = 0 if pd.isna(df_b['FertilizerUsed (kg)'].mean()) else df_b['FertilizerUsed (kg)'].mean()
+
     metrics_a = {
         'region': region_a,
-        'avg_yield': f"{df_a['InventoryLevel (kg)'].mean():,.0f} kg",
-        'avg_demand': f"{df_a['DemandForecast (kg)'].mean():,.0f} kg",
-        'avg_rainfall': f"{df_a['Rainfall (mm)'].mean():.1f} mm",
-        'avg_temp': f"{df_a['Temperature (°C)'].mean():.1f} °C"
+        'avg_yield': f"{yield_a:,.0f} kg",
+        'avg_demand': f"{demand_a:,.0f} kg",
+        'avg_rainfall': f"{rain_a:.1f} mm",
+        'avg_temp': f"{temp_a:.1f} °C"
     }
 
     metrics_b = {
         'region': region_b,
-        'avg_yield': f"{df_b['InventoryLevel (kg)'].mean():,.0f} kg",
-        'avg_demand': f"{df_b['DemandForecast (kg)'].mean():,.0f} kg",
-        'avg_rainfall': f"{df_b['Rainfall (mm)'].mean():.1f} mm",
-        'avg_temp': f"{df_b['Temperature (°C)'].mean():.1f} °C"
+        'avg_yield': f"{yield_b:,.0f} kg",
+        'avg_demand': f"{demand_b:,.0f} kg",
+        'avg_rainfall': f"{rain_b:.1f} mm",
+        'avg_temp': f"{temp_b:.1f} °C"
     }
 
     comp_df = pd.DataFrame([
-        {'Metric': 'Avg Inventory (kg)', region_a: df_a['InventoryLevel (kg)'].mean(), region_b: df_b['InventoryLevel (kg)'].mean()},
-        {'Metric': 'Avg Demand (kg)', region_a: df_a['DemandForecast (kg)'].mean(), region_b: df_b['DemandForecast (kg)'].mean()},
-        {'Metric': 'Rainfall (mm)', region_a: df_a['Rainfall (mm)'].mean(), region_b: df_b['Rainfall (mm)'].mean()},
-        {'Metric': 'Fertilizer (kg)', region_a: df_a['FertilizerUsed (kg)'].mean(), region_b: df_b['FertilizerUsed (kg)'].mean()}
+        {'Metric': 'Avg Inventory (kg)', region_a: yield_a, region_b: yield_b},
+        {'Metric': 'Avg Demand (kg)', region_a: demand_a, region_b: demand_b},
+        {'Metric': 'Rainfall (mm)', region_a: rain_a, region_b: rain_b},
+        {'Metric': 'Fertilizer (kg)', region_a: fert_a, region_b: fert_b}
     ])
 
     fig_comp = go.Figure(data=[
