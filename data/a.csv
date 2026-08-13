@@ -1,58 +1,497 @@
 CropType,Region,Season,SoilType,Rainfall (mm),Temperature (°C),FertilizerUsed (kg),PesticidesUsed (kg),InventoryLevel (kg),DemandForecast (kg)
-Wheat,Karnataka,Monsoon,Clay,850,28,1200,30,5000,4500
-Rice,Karnataka,Monsoon,Clay,900,29,1000,25,6000,5500
-Maize,Karnataka,Kharif,Sandy,950,30,1300,35,4000,3800
-Cotton,Karnataka,Monsoon,Clay,750,26,1100,40,7000,6800
-Sugarcane,Karnataka,Rabi,Sandy,1000,30,1500,50,12000,11500
-Groundnut,Karnataka,Kharif,Loamy,600,32,800,20,3000,2800
-Soybean,Karnataka,Monsoon,Clay,800,28,1000,30,4500,4200
-Barley,Karnataka,Rabi,Loamy,700,27,900,22,3500,3300
-Pulses,Karnataka,Monsoon,Clay,850,29,750,18,2500,2400
-Tobacco,Karnataka,Rabi,Sandy,700,26,1100,45,5500,5300
-Chili,Karnataka,Kharif,Loamy,750,33,950,40,2000,1800
-Tomato,Karnataka,Monsoon,Clay,850,28,1200,30,3500,3300
-Onion,Karnataka,Rabi,Loamy,900,27,1050,15,4200,4000
-Peas,Karnataka,Monsoon,Sandy,950,25,700,10,2600,2500
-Carrot,Karnataka,Kharif,Loamy,600,30,800,20,3000,2900
-Potato,Karnataka,Monsoon,Clay,850,28,1200,30,4800,4600
-Ginger,Karnataka,Rabi,Loamy,1000,29,1000,15,2000,1900
-Turmeric,Karnataka,Kharif,Clay,850,28,950,25,3500,3400
-Cabbage,Karnataka,Monsoon,Sandy,700,27,1000,10,3800,3600
-Cauliflower,Karnataka,Rabi,Loamy,750,26,950,12,4200,4000
-Cucumber,Karnataka,Kharif,Clay,850,28,800,18,3700,3500
-Pumpkin,Karnataka,Monsoon,Loamy,650,30,900,25,3100,2900
-Watermelon,Karnataka,Rabi,Loamy,750,29,1000,15,3000,2900
-Lettuce,Karnataka,Kharif,Sandy,700,30,950,12,2500,2300
-Spinach,Karnataka,Monsoon,Clay,800,28,850,18,3200,3100
-Eggplant,Karnataka,Rabi,Loamy,900,27,950,20,2900,2800
-Sweet Potato,Karnataka,Monsoon,Clay,850,29,800,15,2700,2500
-Radish,Karnataka,Kharif,Sandy,800,30,950,22,2200,2100
-Beans,Karnataka,Monsoon,Loamy,750,28,900,10,3300,3100
-Broccoli,Karnataka,Rabi,Loamy,850,26,950,14,4200,4000
-Pineapple,Karnataka,Monsoon,Clay,950,28,1200,20,5200,5000
-Papaya,Karnataka,Kharif,Loamy,1000,30,1100,18,4500,4400
-Mango,Karnataka,Rabi,Clay,1200,32,1400,35,8000,7800
-Jackfruit,Karnataka,Monsoon,Loamy,1100,28,1300,20,7000,6900
-Banana,Karnataka,Monsoon,Clay,1000,29,1200,25,6500,6200
-Apple,Karnataka,Rabi,Sandy,800,25,900,30,5500,5300
-Guava,Karnataka,Monsoon,Loamy,850,28,1000,18,4300,4100
-Peach,Karnataka,Kharif,Clay,950,30,1100,22,4200,4000
-Plum,Karnataka,Monsoon,Loamy,750,28,950,15,3800,3600
-Lemon,Karnataka,Rabi,Clay,1000,29,1100,20,5200,5100
-Grapes,Karnataka,Kharif,Loamy,900,30,1200,25,6000,5800
-Strawberry,Karnataka,Monsoon,Clay,750,27,950,12,3500,3300
-Pomegranate,Karnataka,Monsoon,Loamy,800,28,1000,10,4200,4100
-Avocado,Karnataka,Rabi,Clay,950,30,1200,28,4900,4700
-Cherry,Karnataka,Monsoon,Sandy,900,29,1000,22,4800,4600
-Kiwi,Karnataka,Kharif,Loamy,750,30,850,20,3500,3300
-Dragonfruit,Karnataka,Monsoon,Clay,850,28,1000,18,4200,4000
-Mulberry,Karnataka,Rabi,Sandy,800,27,950,25,4700,4600
-Litchi,Karnataka,Kharif,Loamy,950,30,1200,28,5300,5100
-Tamarind,Karnataka,Monsoon,Clay,950,28,1300,30,4600,4400
-Jaggery,Karnataka,Rabi,Loamy,800,26,900,22,4800,4600
-Almond,Karnataka,Kharif,Clay,700,28,950,18,3000,2900
-Walnut,Karnataka,Monsoon,Loamy,750,29,1000,25,3200,3100
-Cashew,Karnataka,Rabi,Sandy,800,27,1100,15,3700,3500
-Hazelnut,Karnataka,Kharif,Loamy,950,30,1200,22,5000,4800
-Olives,Karnataka,Monsoon,Clay,950,28,1300,30,4200,4000
-Coconut,Karnataka,Rabi,Loamy,1000,29,1400,25,5400,5200
+Wheat,Karnataka,Monsoon,Black,1360,34,1730,17,16015.67,3189.52
+Rice,Karnataka,Monsoon,Loamy,587,40,1723,49,14544.27,1983.77
+Maize,Karnataka,Rabi,Black,1305,21,1555,30,15278.27,3387.45
+Cotton,Karnataka,Rabi,Alluvial,1247,36,1074,51,12821.9,3593.38
+Sugarcane,Karnataka,Zaid,Red,1457,34,1557,53,16629.68,4390.59
+Groundnut,Karnataka,Kharif,Loamy,1146,40,1440,48,15245.39,4119.75
+Soybean,Karnataka,Zaid,Red,741,28,1164,11,12049.72,3137.61
+Barley,Karnataka,Zaid,Black,1008,27,634,23,9689.14,4031.04
+Pulses,Karnataka,Zaid,Black,1525,25,1165,51,15110.55,5160.45
+Tobacco,Karnataka,Monsoon,Sandy,1229,31,761,19,11598.96,4854.03
+Chili,Karnataka,Monsoon,Red,1516,27,1319,54,16655.96,5592.11
+Tomato,Karnataka,Zaid,Sandy,716,32,1664,38,16728.23,4232.88
+Onion,Karnataka,Kharif,Clay,1147,30,1192,17,14848.8,5360.38
+Peas,Karnataka,Rabi,Clay,1551,26,800,17,13418.47,6270.52
+Carrot,Karnataka,Monsoon,Red,1304,22,1283,49,16567.21,6037.14
+Potato,Karnataka,Monsoon,Alluvial,1142,20,1628,35,18488.37,5879.98
+Ginger,Karnataka,Monsoon,Loamy,892,34,1638,35,18226.32,5717.38
+Turmeric,Karnataka,Monsoon,Clay,1063,23,1084,32,15309.82,6108.39
+Cabbage,Karnataka,Monsoon,Alluvial,1559,32,1783,16,21237.9,7429.36
+Cauliflower,Karnataka,Zaid,Sandy,1181,32,1612,15,19252.57,6992.43
+Cucumber,Karnataka,Rabi,Loamy,689,20,1232,22,15903.76,6080.57
+Pumpkin,Karnataka,Rabi,Loamy,1148,24,1283,33,17814.32,7132.8
+Watermelon,Karnataka,Zaid,Clay,941,39,1736,46,20833.55,7167.45
+Banana,Karnataka,Monsoon,Clay,501,21,819,32,13315.83,6372.11
+Mango,Karnataka,Kharif,Loamy,1576,31,1329,41,20233.86,8640.95
+Papaya,Karnataka,Zaid,Loamy,622,36,1366,47,18268.69,7172.47
+Pineapple,Karnataka,Rabi,Red,1481,30,1351,25,20298.2,8946.49
+Coconut,Karnataka,Monsoon,Red,963,22,1259,45,18856.47,8141.65
+Cashew,Karnataka,Monsoon,Loamy,1363,26,1088,42,19020.34,9087.44
+Apple,Karnataka,Rabi,Clay,972,37,750,40,16111.43,8544.61
+Guava,Karnataka,Monsoon,Black,643,35,1616,58,21284.23,8093.3
+Wheat,Maharashtra,Rabi,Black,952,24,1783,18,15248.33,2360.35
+Rice,Maharashtra,Zaid,Loamy,903,41,1743,42,15478.55,2661.78
+Maize,Maharashtra,Rabi,Black,753,22,1735,34,14804.13,2291.15
+Cotton,Maharashtra,Rabi,Red,837,21,1421,44,13574.35,2785.09
+Sugarcane,Maharashtra,Kharif,Black,1300,33,1415,29,14796.42,3859.58
+Groundnut,Maharashtra,Monsoon,Loamy,900,20,1287,21,12961.39,3269.71
+Soybean,Maharashtra,Monsoon,Red,1249,25,829,54,11549.73,4138.62
+Barley,Maharashtra,Monsoon,Loamy,725,40,1397,42,14087.68,3497.85
+Pulses,Maharashtra,Kharif,Black,1315,38,1146,58,14726.69,4926.29
+Tobacco,Maharashtra,Zaid,Red,976,33,1117,44,13623.15,4338.17
+Chili,Maharashtra,Kharif,Red,680,22,1299,42,14008.64,3886.74
+Tomato,Maharashtra,Kharif,Clay,627,37,1165,12,12940.54,4254.5
+Onion,Maharashtra,Rabi,Red,1461,29,1384,49,17389.69,5928.35
+Peas,Maharashtra,Rabi,Alluvial,1258,22,1520,33,17513.55,5777.86
+Carrot,Maharashtra,Monsoon,Clay,535,32,619,10,9733.52,4487.12
+Potato,Maharashtra,Rabi,Black,970,34,1715,43,18870.44,5722.38
+Ginger,Maharashtra,Rabi,Loamy,1074,41,913,31,14254.41,6285.83
+Turmeric,Maharashtra,Monsoon,Red,1502,24,1592,17,19630.96,6871.27
+Cabbage,Maharashtra,Zaid,Alluvial,1273,32,1591,39,19448.6,6839.75
+Cauliflower,Maharashtra,Zaid,Black,1155,32,969,51,15713.91,6926.17
+Cucumber,Maharashtra,Zaid,Loamy,1581,24,716,32,15060.29,7848.26
+Pumpkin,Maharashtra,Kharif,Clay,1581,20,1401,41,19820.61,8066.69
+Watermelon,Maharashtra,Kharif,Alluvial,1396,35,1303,14,18819.47,7981.18
+Banana,Maharashtra,Zaid,Sandy,1496,41,1296,38,19777.9,8508.93
+Mango,Maharashtra,Kharif,Red,1457,39,1052,21,18043.73,8604.05
+Papaya,Maharashtra,Kharif,Black,856,29,1723,43,21005.38,7620.42
+Pineapple,Maharashtra,Monsoon,Sandy,1268,24,1115,25,18179.98,8533.85
+Coconut,Maharashtra,Rabi,Clay,1395,39,1289,44,20445.63,9157.01
+Cashew,Maharashtra,Kharif,Loamy,1566,31,884,22,18180.35,9571.55
+Apple,Maharashtra,Rabi,Alluvial,998,37,634,32,15291.48,8701.99
+Guava,Maharashtra,Rabi,Sandy,1521,21,714,50,17633.23,9804.9
+Wheat,Tamil Nadu,Kharif,Sandy,1598,23,1328,30,13971.77,3670.06
+Rice,Tamil Nadu,Rabi,Alluvial,956,22,1722,57,15369.18,2523.32
+Maize,Tamil Nadu,Monsoon,Red,536,31,878,34,8921.05,2042.68
+Cotton,Tamil Nadu,Kharif,Clay,561,39,1328,31,12271.42,2528.03
+Sugarcane,Tamil Nadu,Kharif,Black,895,28,675,18,8742.3,3202.19
+Groundnut,Tamil Nadu,Monsoon,Black,1350,34,743,14,10827.85,4288.92
+Soybean,Tamil Nadu,Zaid,Loamy,1068,26,708,51,10455.56,3979.6
+Barley,Tamil Nadu,Monsoon,Sandy,1232,30,1257,56,14755.59,4431.35
+Pulses,Tamil Nadu,Rabi,Black,1412,25,1797,22,18550.24,4823.45
+Tobacco,Tamil Nadu,Rabi,Loamy,1133,21,628,46,10850.2,4520.35
+Chili,Tamil Nadu,Zaid,Alluvial,999,36,1110,16,13430.62,4545.84
+Tomato,Tamil Nadu,Zaid,Red,944,31,766,36,11690.66,4719.88
+Onion,Tamil Nadu,Monsoon,Red,672,32,1353,37,14603.13,4427.97
+Peas,Tamil Nadu,Zaid,Alluvial,1394,28,1624,12,18557.39,6177.11
+Carrot,Tamil Nadu,Kharif,Black,1323,20,1533,15,17892.6,6059.65
+Potato,Tamil Nadu,Zaid,Alluvial,1314,40,679,30,12992.8,6410.47
+Ginger,Tamil Nadu,Monsoon,Black,546,28,1766,40,18202.98,5050.85
+Turmeric,Tamil Nadu,Rabi,Loamy,1155,30,1635,19,18807.74,6258.11
+Cabbage,Tamil Nadu,Zaid,Black,872,27,1745,37,19391.13,6070.35
+Cauliflower,Tamil Nadu,Rabi,Black,1039,24,640,45,13067.91,6629.67
+Cucumber,Tamil Nadu,Monsoon,Clay,1428,40,1060,37,17321.19,7600.21
+Pumpkin,Tamil Nadu,Monsoon,Alluvial,889,37,1482,14,18224.37,6914.5
+Watermelon,Tamil Nadu,Rabi,Red,1376,24,1742,42,21762.95,7906.58
+Banana,Tamil Nadu,Kharif,Loamy,1352,41,1426,36,20036.42,8180.78
+Mango,Tamil Nadu,Rabi,Clay,1010,20,1004,57,16790.54,7583.12
+Papaya,Tamil Nadu,Kharif,Red,1270,40,1646,46,21957.88,8646.66
+Pineapple,Tamil Nadu,Rabi,Loamy,956,33,600,54,14479.82,7994.05
+Coconut,Tamil Nadu,Kharif,Clay,987,21,694,17,14832.93,8153.86
+Cashew,Tamil Nadu,Rabi,Red,617,22,867,10,15036.81,7579.75
+Apple,Tamil Nadu,Rabi,Red,1262,36,1223,56,20351.96,9191.01
+Guava,Tamil Nadu,Rabi,Loamy,934,26,1363,43,20111.49,8781.93
+Wheat,Punjab,Rabi,Red,1358,38,1046,43,11919.63,3240.01
+Rice,Punjab,Kharif,Black,1041,29,680,14,8353.59,2802.73
+Maize,Punjab,Zaid,Clay,1284,39,1583,14,15166.35,3557.29
+Cotton,Punjab,Kharif,Red,542,35,710,32,8062.21,2322.32
+Sugarcane,Punjab,Monsoon,Red,1399,27,1499,34,15770.81,4157.19
+Groundnut,Punjab,Kharif,Sandy,560,38,1628,27,14511.51,2858.0
+Soybean,Punjab,Kharif,Red,1144,28,1123,35,13090.24,4014.7
+Barley,Punjab,Rabi,Alluvial,1596,34,1744,31,18536.26,5210.41
+Pulses,Punjab,Monsoon,Alluvial,836,23,607,58,9640.24,3736.2
+Tobacco,Punjab,Monsoon,Red,1025,33,964,35,12522.73,4469.46
+Chili,Punjab,Monsoon,Loamy,1418,33,962,56,14129.17,5533.68
+Tomato,Punjab,Rabi,Red,1238,38,1638,34,18063.27,5466.56
+Onion,Punjab,Rabi,Clay,585,31,1136,26,13074.41,4168.73
+Peas,Punjab,Zaid,Sandy,566,28,708,27,10616.42,4456.57
+Carrot,Punjab,Rabi,Sandy,1122,27,1347,28,16408.56,5809.95
+Potato,Punjab,Zaid,Sandy,814,32,1261,30,15335.46,5381.07
+Ginger,Punjab,Zaid,Black,1342,28,1358,12,17343.16,6726.64
+Turmeric,Punjab,Kharif,Black,1419,25,1067,37,16071.82,6851.1
+Cabbage,Punjab,Rabi,Clay,1003,25,1546,11,18069.75,6193.93
+Cauliflower,Punjab,Rabi,Loamy,672,31,925,35,13797.12,5761.7
+Cucumber,Punjab,Zaid,Clay,1031,36,739,56,14458.62,7004.18
+Pumpkin,Punjab,Zaid,Red,638,23,1444,52,17709.16,6233.35
+Watermelon,Punjab,Zaid,Sandy,760,29,771,11,13432.65,6693.05
+Banana,Punjab,Zaid,Clay,828,36,1376,20,17990.93,7138.4
+Mango,Punjab,Monsoon,Clay,817,31,933,20,15157.23,7166.46
+Papaya,Punjab,Monsoon,Loamy,1012,27,1517,38,20202.38,8014.66
+Pineapple,Punjab,Kharif,Red,1297,22,1324,46,20016.79,8561.84
+Coconut,Punjab,Rabi,Red,631,32,1665,34,20562.4,7540.75
+Cashew,Punjab,Rabi,Loamy,921,20,1646,24,21036.86,8262.56
+Apple,Punjab,Kharif,Sandy,1320,27,703,48,16949.78,9323.48
+Guava,Punjab,Monsoon,Loamy,1053,39,1638,56,22513.21,9101.41
+Wheat,Haryana,Rabi,Loamy,919,25,1720,46,15051.89,2237.26
+Rice,Haryana,Zaid,Red,1016,29,1464,47,14132.85,2784.72
+Maize,Haryana,Zaid,Alluvial,715,39,614,38,7681.95,2608.06
+Cotton,Haryana,Monsoon,Black,1343,32,729,36,10366.27,3963.63
+Sugarcane,Haryana,Zaid,Black,1293,30,668,29,10017.37,4075.95
+Groundnut,Haryana,Rabi,Loamy,895,32,1557,27,14865.15,3344.1
+Soybean,Haryana,Zaid,Black,1182,31,1603,45,16371.03,4082.33
+Barley,Haryana,Rabi,Clay,1103,28,1613,38,16485.76,4175.94
+Pulses,Haryana,Monsoon,Clay,1313,24,1019,32,13211.67,4782.96
+Tobacco,Haryana,Rabi,Loamy,1435,34,1260,56,16003.36,5422.54
+Chili,Haryana,Rabi,Black,812,40,1536,44,16055.66,4226.1
+Tomato,Haryana,Rabi,Loamy,885,26,1074,43,13570.99,4702.36
+Onion,Haryana,Monsoon,Loamy,1375,38,1263,34,16197.17,5879.86
+Peas,Haryana,Kharif,Clay,676,30,1261,35,14442.09,4592.85
+Carrot,Haryana,Kharif,Clay,1188,39,941,37,14297.25,5872.53
+Potato,Haryana,Kharif,Clay,1489,38,1551,28,19003.61,6625.61
+Ginger,Haryana,Kharif,Alluvial,785,35,1642,27,17968.75,5598.35
+Turmeric,Haryana,Monsoon,Sandy,693,41,1587,58,18248.61,5626.87
+Cabbage,Haryana,Monsoon,Black,1424,26,1399,19,18266.95,7042.3
+Cauliflower,Haryana,Rabi,Black,586,37,1631,10,17854.76,5688.39
+Cucumber,Haryana,Monsoon,Alluvial,827,41,1360,56,17763.59,6499.64
+Pumpkin,Haryana,Kharif,Black,1506,27,695,33,15131.48,8090.52
+Watermelon,Haryana,Monsoon,Black,664,41,1068,23,15264.5,6604.73
+Banana,Haryana,Monsoon,Sandy,1274,20,750,30,15000.15,7727.75
+Mango,Haryana,Monsoon,Black,1199,37,1113,10,17487.89,8060.84
+Papaya,Haryana,Rabi,Sandy,1206,31,860,46,16558.5,8225.18
+Pineapple,Haryana,Rabi,Alluvial,1439,22,1453,53,21307.75,8619.75
+Coconut,Haryana,Monsoon,Clay,1025,28,1151,11,17887.14,8275.66
+Cashew,Haryana,Kharif,Red,993,23,1265,38,19030.9,8360.03
+Apple,Haryana,Rabi,Alluvial,541,23,640,47,14179.03,7742.7
+Guava,Haryana,Kharif,Red,1087,40,941,30,17869.41,9309.42
+Wheat,Uttar Pradesh,Rabi,Loamy,667,21,867,54,8743.66,1846.63
+Rice,Uttar Pradesh,Rabi,Alluvial,1421,40,1301,55,14426.88,3645.49
+Maize,Uttar Pradesh,Monsoon,Clay,1318,40,1393,38,14592.28,3584.98
+Cotton,Uttar Pradesh,Monsoon,Black,686,26,1343,44,12503.17,2687.87
+Sugarcane,Uttar Pradesh,Monsoon,Red,905,24,1350,29,13347.66,3117.24
+Groundnut,Uttar Pradesh,Kharif,Red,864,30,1081,18,11478.23,3304.11
+Soybean,Uttar Pradesh,Kharif,Clay,795,36,660,52,9556.71,3435.57
+Barley,Uttar Pradesh,Monsoon,Loamy,630,37,707,53,9714.36,3345.85
+Pulses,Uttar Pradesh,Rabi,Black,774,24,1667,58,16328.63,3688.95
+Tobacco,Uttar Pradesh,Kharif,Clay,511,35,815,28,10164.64,3451.11
+Chili,Uttar Pradesh,Kharif,Alluvial,873,35,1309,17,14419.18,4389.75
+Tomato,Uttar Pradesh,Monsoon,Loamy,988,32,646,41,11046.61,4843.38
+Onion,Uttar Pradesh,Kharif,Sandy,1480,41,849,16,13834.18,6089.03
+Peas,Uttar Pradesh,Kharif,Loamy,1187,27,1426,32,16872.06,5561.97
+Carrot,Uttar Pradesh,Rabi,Black,1434,22,1001,51,15225.33,6284.01
+Potato,Uttar Pradesh,Monsoon,Loamy,1119,32,1721,12,18794.75,5937.6
+Ginger,Uttar Pradesh,Monsoon,Black,538,34,1096,13,13401.82,5148.82
+Turmeric,Uttar Pradesh,Kharif,Sandy,515,32,1731,11,17734.79,4962.92
+Cabbage,Uttar Pradesh,Rabi,Red,750,32,1764,27,19139.12,5944.82
+Cauliflower,Uttar Pradesh,Rabi,Black,528,36,1076,53,14727.07,5765.69
+Cucumber,Uttar Pradesh,Monsoon,Clay,765,26,939,14,14100.22,6086.63
+Pumpkin,Uttar Pradesh,Rabi,Red,823,37,892,34,14557.7,6663.58
+Watermelon,Uttar Pradesh,Rabi,Clay,898,36,1563,21,19316.25,7013.78
+Banana,Uttar Pradesh,Kharif,Alluvial,1438,25,1406,55,20263.93,8113.4
+Mango,Uttar Pradesh,Rabi,Clay,1063,23,1484,54,20230.42,7606.27
+Papaya,Uttar Pradesh,Rabi,Clay,717,28,1352,12,17874.17,7150.15
+Pineapple,Uttar Pradesh,Rabi,Clay,1543,36,1018,59,18918.68,9323.68
+Coconut,Uttar Pradesh,Zaid,Loamy,659,22,1380,56,18812.11,7562.85
+Cashew,Uttar Pradesh,Rabi,Loamy,1451,22,1234,37,20201.05,9386.22
+Apple,Uttar Pradesh,Zaid,Sandy,1020,34,639,34,15405.15,8812.73
+Guava,Uttar Pradesh,Zaid,Black,1474,25,927,14,18484.1,9695.18
+Wheat,Gujarat,Rabi,Alluvial,1472,24,1572,26,15314.92,3354.54
+Rice,Gujarat,Zaid,Red,848,38,1297,12,11933.62,2540.15
+Maize,Gujarat,Zaid,Loamy,715,38,935,49,9935.82,2349.73
+Cotton,Gujarat,Monsoon,Clay,1280,30,1156,34,12816.52,3767.04
+Sugarcane,Gujarat,Monsoon,Loamy,921,26,732,52,9634.15,3145.27
+Groundnut,Gujarat,Monsoon,Sandy,1171,30,681,45,10325.94,3887.01
+Soybean,Gujarat,Monsoon,Sandy,1569,36,616,49,11335.61,5042.38
+Barley,Gujarat,Zaid,Alluvial,1174,35,1066,39,13096.63,4433.54
+Pulses,Gujarat,Monsoon,Black,1071,34,636,38,10378.12,4365.62
+Tobacco,Gujarat,Zaid,Black,1230,36,1123,31,14179.03,5037.75
+Chili,Gujarat,Rabi,Sandy,709,37,1303,56,14400.31,4039.01
+Tomato,Gujarat,Monsoon,Loamy,1447,31,1630,38,18603.97,5803.27
+Onion,Gujarat,Monsoon,Loamy,958,21,1337,38,15450.72,4935.95
+Peas,Gujarat,Kharif,Clay,538,34,1486,38,15529.1,4366.24
+Carrot,Gujarat,Zaid,Sandy,1473,39,1645,20,19370.68,6549.59
+Potato,Gujarat,Rabi,Black,1488,40,902,25,14940.48,6675.91
+Ginger,Gujarat,Kharif,Alluvial,1069,25,1785,44,19914.01,6074.42
+Turmeric,Gujarat,Zaid,Black,991,35,1683,55,19564.68,6142.21
+Cabbage,Gujarat,Kharif,Loamy,698,22,948,53,13787.63,5611.68
+Cauliflower,Gujarat,Rabi,Loamy,1415,33,1126,34,17093.22,7493.92
+Cucumber,Gujarat,Rabi,Black,1020,25,1616,31,19426.5,6696.15
+Pumpkin,Gujarat,Rabi,Loamy,1587,32,1320,17,19213.98,8056.32
+Watermelon,Gujarat,Rabi,Red,1106,25,610,54,13973.3,7224.97
+Banana,Gujarat,Rabi,Clay,1278,41,1711,50,22327.17,8114.48
+Mango,Gujarat,Zaid,Red,591,39,1272,19,16982.89,6782.07
+Papaya,Gujarat,Zaid,Clay,501,20,1400,50,18106.36,6867.38
+Pineapple,Gujarat,Zaid,Sandy,1417,26,793,47,16984.5,8664.95
+Coconut,Gujarat,Rabi,Sandy,642,21,705,53,14492.24,7579.72
+Cashew,Gujarat,Monsoon,Loamy,508,25,1696,48,20684.87,7445.38
+Apple,Gujarat,Rabi,Black,610,26,1058,29,16907.9,7847.26
+Guava,Gujarat,Rabi,Red,909,22,1750,50,22606.92,8581.91
+Wheat,Andhra Pradesh,Monsoon,Sandy,1513,31,686,21,9608.72,3580.43
+Rice,Andhra Pradesh,Rabi,Loamy,1249,23,1284,17,12825.66,3149.99
+Maize,Andhra Pradesh,Monsoon,Black,1413,38,1261,46,14057.09,3931.76
+Cotton,Andhra Pradesh,Monsoon,Black,1254,22,1044,38,12362.67,3587.14
+Sugarcane,Andhra Pradesh,Monsoon,Black,1361,40,758,33,10776.07,4196.52
+Groundnut,Andhra Pradesh,Zaid,Black,1031,37,1546,41,15563.43,3677.91
+Soybean,Andhra Pradesh,Rabi,Black,1077,34,1531,15,15188.83,3976.94
+Barley,Andhra Pradesh,Kharif,Black,1029,27,620,24,9548.01,4052.62
+Pulses,Andhra Pradesh,Zaid,Black,1251,29,1539,23,16558.2,4567.69
+Tobacco,Andhra Pradesh,Kharif,Alluvial,1504,28,917,56,13854.13,5305.15
+Chili,Andhra Pradesh,Kharif,Black,629,26,1437,26,14445.93,3914.96
+Tomato,Andhra Pradesh,Monsoon,Alluvial,760,20,1059,45,12854.97,4283.67
+Onion,Andhra Pradesh,Monsoon,Sandy,1129,33,1191,19,14901.66,5335.78
+Peas,Andhra Pradesh,Rabi,Clay,632,39,1571,10,16026.06,4630.47
+Carrot,Andhra Pradesh,Zaid,Clay,1186,24,764,58,13216.45,5827.31
+Potato,Andhra Pradesh,Zaid,Black,1119,39,933,11,13835.26,5984.82
+Ginger,Andhra Pradesh,Zaid,Sandy,1296,20,718,44,13380.64,6342.24
+Turmeric,Andhra Pradesh,Monsoon,Alluvial,1508,38,1635,51,20785.29,7236.67
+Cabbage,Andhra Pradesh,Zaid,Loamy,625,21,816,59,13004.39,5419.23
+Cauliflower,Andhra Pradesh,Zaid,Loamy,1418,31,750,54,14824.89,7428.66
+Cucumber,Andhra Pradesh,Monsoon,Sandy,628,27,1268,41,16208.05,5852.29
+Pumpkin,Andhra Pradesh,Monsoon,Sandy,810,30,713,27,13101.32,6677.33
+Watermelon,Andhra Pradesh,Zaid,Clay,1087,27,944,55,16163.84,7369.31
+Banana,Andhra Pradesh,Zaid,Red,1576,35,1692,50,22501.55,8622.48
+Mango,Andhra Pradesh,Rabi,Red,1074,28,1784,50,21927.73,7819.12
+Papaya,Andhra Pradesh,Kharif,Alluvial,1088,28,1570,13,20332.9,8114.24
+Pineapple,Andhra Pradesh,Rabi,Loamy,896,28,1450,54,19916.38,7890.65
+Coconut,Andhra Pradesh,Rabi,Red,954,40,1688,21,21318.17,8110.73
+Cashew,Andhra Pradesh,Monsoon,Black,1104,20,904,41,17038.75,8468.13
+Apple,Andhra Pradesh,Monsoon,Loamy,1467,33,1573,19,22465.61,9589.01
+Guava,Andhra Pradesh,Monsoon,Alluvial,827,35,1053,37,17819.77,8593.59
+Wheat,Telangana,Kharif,Sandy,803,24,1574,53,13988.95,2099.91
+Rice,Telangana,Rabi,Red,997,31,1490,52,14169.1,2670.94
+Maize,Telangana,Monsoon,Alluvial,898,23,1314,24,12315.31,2678.44
+Cotton,Telangana,Rabi,Red,1463,35,972,55,12751.19,4065.57
+Sugarcane,Telangana,Zaid,Loamy,605,23,1269,27,12085.72,2453.58
+Groundnut,Telangana,Rabi,Loamy,1562,32,758,16,11527.85,4606.47
+Soybean,Telangana,Rabi,Alluvial,797,23,1707,13,15396.16,3237.64
+Barley,Telangana,Zaid,Alluvial,1058,32,1486,31,15421.98,4027.87
+Pulses,Telangana,Zaid,Clay,1549,28,609,33,11503.39,5212.43
+Tobacco,Telangana,Zaid,Clay,1358,24,649,33,11233.13,5165.29
+Chili,Telangana,Monsoon,Sandy,1356,37,1514,45,17551.18,5343.55
+Tomato,Telangana,Kharif,Clay,982,31,1272,30,14917.06,5034.59
+Onion,Telangana,Monsoon,Loamy,1487,26,1783,20,19522.41,6035.97
+Peas,Telangana,Kharif,Alluvial,940,21,862,30,12431.05,5079.79
+Carrot,Telangana,Monsoon,Clay,958,26,1299,55,15688.77,5294.83
+Potato,Telangana,Rabi,Alluvial,1505,23,1343,46,17807.06,6696.02
+Ginger,Telangana,Zaid,Clay,1593,28,1598,13,19603.14,7032.45
+Turmeric,Telangana,Rabi,Black,1016,31,759,30,12975.52,6176.76
+Cabbage,Telangana,Monsoon,Red,880,22,941,15,13982.74,6222.31
+Cauliflower,Telangana,Rabi,Red,853,39,1261,53,16704.89,6338.32
+Cucumber,Telangana,Monsoon,Clay,810,35,1217,39,16389.5,6524.44
+Pumpkin,Telangana,Zaid,Clay,1479,22,836,32,15832.27,7796.75
+Watermelon,Telangana,Rabi,Alluvial,863,20,885,30,14753.03,6810.7
+Banana,Telangana,Zaid,Clay,1512,35,1059,47,18098.51,8615.66
+Mango,Telangana,Rabi,Black,980,37,1348,11,18481.32,7592.34
+Papaya,Telangana,Monsoon,Clay,1468,20,1434,32,20652.42,8806.0
+Pineapple,Telangana,Monsoon,Red,905,30,742,31,14833.85,7904.12
+Coconut,Telangana,Rabi,Black,1060,29,1277,27,19067.71,8315.0
+Cashew,Telangana,Zaid,Sandy,633,22,1630,23,20246.31,7699.09
+Apple,Telangana,Monsoon,Sandy,1358,21,1530,27,21844.38,9378.8
+Guava,Telangana,Zaid,Sandy,1292,41,763,40,17426.08,9631.24
+Wheat,Madhya Pradesh,Zaid,Red,737,39,1498,44,13140.07,1950.88
+Rice,Madhya Pradesh,Kharif,Alluvial,981,27,1516,43,14081.15,2598.83
+Maize,Madhya Pradesh,Zaid,Alluvial,1535,32,1142,23,13266.21,4007.7
+Cotton,Madhya Pradesh,Monsoon,Red,1171,30,853,11,10506.9,3486.05
+Sugarcane,Madhya Pradesh,Monsoon,Loamy,1277,21,981,20,11630.32,3876.15
+Groundnut,Madhya Pradesh,Zaid,Clay,1482,38,1722,30,17961.9,4633.22
+Soybean,Madhya Pradesh,Rabi,Loamy,762,35,999,42,11231.89,3254.67
+Barley,Madhya Pradesh,Kharif,Black,1319,39,1019,47,13474.52,4758.42
+Pulses,Madhya Pradesh,Kharif,Black,1267,22,1118,36,13927.43,4715.35
+Tobacco,Madhya Pradesh,Monsoon,Alluvial,1097,24,1109,11,13261.2,4603.78
+Chili,Madhya Pradesh,Rabi,Alluvial,1149,26,1500,10,16116.93,4981.96
+Tomato,Madhya Pradesh,Kharif,Alluvial,837,24,772,41,11243.79,4530.71
+Onion,Madhya Pradesh,Kharif,Black,894,40,907,35,12604.4,4987.23
+Peas,Madhya Pradesh,Zaid,Black,1093,27,1153,30,14769.96,5425.39
+Carrot,Madhya Pradesh,Kharif,Clay,924,20,1753,57,18911.66,5102.62
+Potato,Madhya Pradesh,Rabi,Sandy,731,40,1314,43,15748.5,5296.37
+Ginger,Madhya Pradesh,Zaid,Clay,578,36,1555,32,16818.61,5145.12
+Turmeric,Madhya Pradesh,Kharif,Black,948,24,1631,22,18463.86,5982.73
+Cabbage,Madhya Pradesh,Monsoon,Clay,907,22,1263,26,16183.83,5969.36
+Cauliflower,Madhya Pradesh,Zaid,Sandy,865,23,1035,24,14866.79,6123.52
+Cucumber,Madhya Pradesh,Zaid,Loamy,941,24,1372,39,17738.76,6668.75
+Pumpkin,Madhya Pradesh,Zaid,Sandy,1491,35,959,34,16755.4,8003.84
+Watermelon,Madhya Pradesh,Rabi,Loamy,1335,33,768,34,15329.98,7942.02
+Banana,Madhya Pradesh,Monsoon,Sandy,648,23,1251,36,16836.63,6628.27
+Mango,Madhya Pradesh,Kharif,Alluvial,659,35,1491,43,18912.74,6982.88
+Papaya,Madhya Pradesh,Kharif,Sandy,682,28,1087,23,16154.01,7244.06
+Pineapple,Madhya Pradesh,Rabi,Red,913,39,1795,41,22068.63,7912.22
+Coconut,Madhya Pradesh,Kharif,Loamy,621,26,1096,21,16617.57,7459.69
+Cashew,Madhya Pradesh,Kharif,Alluvial,1521,40,901,49,18521.14,9567.52
+Apple,Madhya Pradesh,Zaid,Loamy,755,41,1261,52,19137.21,8260.24
+Guava,Madhya Pradesh,Kharif,Alluvial,1269,40,1062,36,19205.98,9500.77
+Wheat,Rajasthan,Zaid,Black,960,41,1020,42,10668.23,2560.27
+Rice,Rajasthan,Monsoon,Alluvial,1553,26,707,56,10705.78,3752.7
+Maize,Rajasthan,Monsoon,Sandy,628,31,1114,10,10353.94,2303.96
+Cotton,Rajasthan,Zaid,Sandy,972,29,901,48,10727.45,3012.43
+Sugarcane,Rajasthan,Zaid,Alluvial,999,23,1197,51,12999.25,3275.55
+Groundnut,Rajasthan,Zaid,Clay,1537,21,1643,20,17037.2,4523.82
+Soybean,Rajasthan,Monsoon,Red,1197,23,1755,29,17288.3,4227.26
+Barley,Rajasthan,Monsoon,Sandy,1321,27,1470,30,15996.77,4627.72
+Pulses,Rajasthan,Zaid,Clay,1440,39,872,16,12690.42,5265.05
+Tobacco,Rajasthan,Monsoon,Alluvial,835,39,1499,33,15531.49,4066.16
+Chili,Rajasthan,Monsoon,Black,559,38,810,31,10510.9,3856.86
+Tomato,Rajasthan,Rabi,Sandy,1497,40,1526,45,18325.12,6015.17
+Onion,Rajasthan,Zaid,Red,682,36,1080,27,12934.78,4493.08
+Peas,Rajasthan,Monsoon,Black,1262,34,1570,54,18665.84,5924.24
+Carrot,Rajasthan,Monsoon,Loamy,898,25,677,20,11164.3,5192.12
+Potato,Rajasthan,Zaid,Alluvial,637,37,1572,52,17104.18,5156.75
+Ginger,Rajasthan,Kharif,Red,1062,40,1146,55,16093.41,6320.41
+Turmeric,Rajasthan,Kharif,Alluvial,548,40,1697,14,17834.07,5291.97
+Cabbage,Rajasthan,Monsoon,Sandy,1430,20,1391,45,18772.91,7061.86
+Cauliflower,Rajasthan,Rabi,Black,687,39,1584,45,18425.43,6130.27
+Cucumber,Rajasthan,Zaid,Sandy,913,41,1502,44,18720.18,6824.87
+Pumpkin,Rajasthan,Zaid,Sandy,704,25,1440,54,17851.47,6291.17
+Watermelon,Rajasthan,Zaid,Sandy,749,30,795,59,14267.28,6651.89
+Banana,Rajasthan,Rabi,Sandy,1171,30,1771,33,21577.58,7719.46
+Mango,Rajasthan,Rabi,Sandy,991,33,764,30,14934.31,7516.94
+Papaya,Rajasthan,Zaid,Clay,870,40,983,21,16105.79,7591.51
+Pineapple,Rajasthan,Rabi,Alluvial,1394,29,1616,16,21662.65,8735.17
+Coconut,Rajasthan,Kharif,Alluvial,1072,21,627,52,15076.96,8242.58
+Cashew,Rajasthan,Kharif,Sandy,1465,33,797,43,17614.79,9419.73
+Apple,Rajasthan,Kharif,Sandy,521,35,1680,11,20407.43,7785.74
+Guava,Rajasthan,Zaid,Loamy,1136,26,1709,21,22584.08,9243.54
+Wheat,West Bengal,Rabi,Black,1070,29,1210,58,12353.37,2562.63
+Rice,West Bengal,Kharif,Black,882,23,1483,31,13374.6,2497.75
+Maize,West Bengal,Kharif,Red,1127,33,1600,49,15385.91,3204.38
+Cotton,West Bengal,Kharif,Sandy,1567,20,1611,44,16712.0,4180.04
+Sugarcane,West Bengal,Monsoon,Clay,878,37,1308,20,12977.6,3242.49
+Groundnut,West Bengal,Zaid,Black,975,28,763,46,10070.69,3415.18
+Soybean,West Bengal,Monsoon,Red,1053,39,985,16,11668.15,4014.09
+Barley,West Bengal,Monsoon,Loamy,539,25,1528,37,14224.36,3041.32
+Pulses,West Bengal,Zaid,Alluvial,1427,35,1212,13,14717.26,5155.9
+Tobacco,West Bengal,Rabi,Loamy,1043,28,1413,25,15346.99,4514.13
+Chili,West Bengal,Monsoon,Alluvial,1169,32,1785,13,18352.24,5191.92
+Tomato,West Bengal,Monsoon,Loamy,746,24,730,42,10837.57,4230.98
+Onion,West Bengal,Rabi,Sandy,1521,24,826,37,13704.81,6002.02
+Peas,West Bengal,Rabi,Red,710,31,1542,53,16676.1,4655.15
+Carrot,West Bengal,Zaid,Sandy,1481,22,1187,37,16331.05,6325.06
+Potato,West Bengal,Kharif,Black,689,20,1580,44,17097.35,4927.01
+Ginger,West Bengal,Monsoon,Sandy,1598,35,1495,31,19298.03,7253.62
+Turmeric,West Bengal,Monsoon,Red,1430,20,1323,25,17750.77,6998.64
+Cabbage,West Bengal,Zaid,Black,1570,26,1053,18,16489.78,7391.84
+Cauliflower,West Bengal,Zaid,Loamy,1015,34,742,30,13574.93,6553.41
+Cucumber,West Bengal,Kharif,Red,959,36,1150,18,16265.47,6778.21
+Pumpkin,West Bengal,Rabi,Loamy,1145,21,1487,55,19437.62,7130.82
+Watermelon,West Bengal,Kharif,Red,1095,36,880,49,15743.17,7488.13
+Banana,West Bengal,Rabi,Red,582,33,1546,12,18323.61,6610.23
+Mango,West Bengal,Zaid,Black,672,26,1686,18,19632.48,6795.24
+Papaya,West Bengal,Zaid,Red,1433,40,1275,49,20037.31,8914.8
+Pineapple,West Bengal,Kharif,Black,588,33,1420,44,18683.66,7387.17
+Coconut,West Bengal,Monsoon,Black,1487,27,1113,50,19481.87,9144.98
+Cashew,West Bengal,Kharif,Alluvial,1585,36,1031,39,19329.2,9661.48
+Apple,West Bengal,Rabi,Sandy,1160,24,1612,18,21786.45,8957.87
+Guava,West Bengal,Monsoon,Clay,981,20,1631,54,22198.1,8776.26
+Wheat,Kerala,Zaid,Red,673,34,1126,50,10756.51,1951.18
+Rice,Kerala,Rabi,Alluvial,1004,38,731,16,8854.63,2973.82
+Maize,Kerala,Kharif,Loamy,1353,31,793,33,10775.22,3639.34
+Cotton,Kerala,Kharif,Clay,713,37,1172,21,11296.67,2582.14
+Sugarcane,Kerala,Monsoon,Black,861,20,1040,38,11318.03,2874.15
+Groundnut,Kerala,Zaid,Red,1248,39,1252,47,14323.73,4102.53
+Soybean,Kerala,Rabi,Loamy,903,20,1201,48,13263.88,3490.85
+Barley,Kerala,Zaid,Red,1117,30,981,50,12533.27,4377.56
+Pulses,Kerala,Kharif,Clay,1355,40,1418,48,16377.03,4981.09
+Tobacco,Kerala,Kharif,Loamy,1406,32,726,55,12304.86,5274.9
+Chili,Kerala,Zaid,Loamy,1083,27,1556,54,16818.01,4772.19
+Tomato,Kerala,Kharif,Sandy,602,24,1119,34,12704.52,4089.07
+Onion,Kerala,Kharif,Clay,1349,37,1589,42,18353.79,6032.65
+Peas,Kerala,Monsoon,Black,1435,39,1736,42,19915.04,6192.53
+Carrot,Kerala,Monsoon,Clay,1458,28,801,11,13574.08,6344.34
+Potato,Kerala,Rabi,Red,709,38,1741,18,18215.32,5281.53
+Ginger,Kerala,Monsoon,Black,953,40,986,25,14277.44,5973.05
+Turmeric,Kerala,Kharif,Red,767,22,834,10,12424.91,5726.74
+Cabbage,Kerala,Kharif,Alluvial,1073,36,1750,40,20071.56,6590.21
+Cauliflower,Kerala,Kharif,Red,776,41,1730,27,19363.99,6183.26
+Cucumber,Kerala,Monsoon,Clay,1553,31,794,37,15554.38,7925.75
+Pumpkin,Kerala,Monsoon,Loamy,1059,41,1278,43,18092.35,7291.7
+Watermelon,Kerala,Monsoon,Black,920,20,1158,29,16645.94,6993.14
+Banana,Kerala,Zaid,Sandy,1506,30,1416,58,20603.88,8452.58
+Mango,Kerala,Zaid,Sandy,1332,23,1436,39,20003.29,8291.83
+Papaya,Kerala,Monsoon,Loamy,1056,23,1778,55,22250.19,7960.54
+Pineapple,Kerala,Rabi,Loamy,761,34,844,39,15348.35,7710.07
+Coconut,Kerala,Kharif,Alluvial,669,24,1658,32,20541.98,7579.9
+Cashew,Kerala,Zaid,Clay,868,32,658,56,15021.96,8205.13
+Apple,Kerala,Zaid,Red,567,24,1788,50,21687.66,7760.74
+Guava,Kerala,Kharif,Red,1320,38,1498,51,22404.52,9704.02
+Wheat,Bihar,Monsoon,Sandy,840,33,982,53,10180.7,2157.15
+Rice,Bihar,Monsoon,Black,982,32,1734,43,15504.59,2738.49
+Maize,Bihar,Kharif,Clay,603,41,1361,28,12259.18,2222.03
+Cotton,Bihar,Zaid,Alluvial,1156,24,763,28,9797.54,3404.3
+Sugarcane,Bihar,Kharif,Sandy,766,41,1763,30,15782.06,3106.78
+Groundnut,Bihar,Kharif,Clay,1543,28,1157,21,14003.93,4656.29
+Soybean,Bihar,Zaid,Black,1319,25,1622,45,17012.64,4379.21
+Barley,Bihar,Rabi,Loamy,1214,38,1573,36,16690.86,4399.21
+Pulses,Bihar,Monsoon,Black,1402,32,762,57,12255.14,5096.2
+Tobacco,Bihar,Kharif,Clay,1380,20,1439,28,16224.09,5136.64
+Chili,Bihar,Monsoon,Alluvial,1536,34,886,25,13720.57,5922.56
+Tomato,Bihar,Kharif,Red,1182,22,1505,51,17154.33,5109.38
+Onion,Bihar,Rabi,Clay,1195,34,1786,28,18958.15,5510.03
+Peas,Bihar,Kharif,Red,1146,22,1688,45,18774.92,5506.95
+Carrot,Bihar,Monsoon,Alluvial,640,27,1247,14,14193.07,4863.7
+Potato,Bihar,Monsoon,Clay,1046,21,1302,49,16496.73,5694.38
+Ginger,Bihar,Zaid,Black,913,25,1698,44,18810.15,5710.82
+Turmeric,Bihar,Zaid,Alluvial,544,38,1746,47,18739.27,5341.63
+Cabbage,Bihar,Kharif,Sandy,821,21,1636,56,18950.33,5904.43
+Cauliflower,Bihar,Monsoon,Red,1131,41,1332,48,18011.9,6886.29
+Cucumber,Bihar,Kharif,Clay,936,32,1676,28,19665.96,6670.03
+Pumpkin,Bihar,Monsoon,Clay,682,29,1633,45,19111.64,6414.89
+Watermelon,Bihar,Zaid,Sandy,1537,37,1011,55,18030.96,8249.38
+Banana,Bihar,Monsoon,Red,1553,23,1682,32,21940.91,8446.64
+Mango,Bihar,Monsoon,Red,1349,21,1698,50,22134.81,8164.49
+Papaya,Bihar,Kharif,Sandy,793,36,1711,59,21264.74,7566.6
+Pineapple,Bihar,Zaid,Clay,1167,30,1232,10,18359.73,8249.65
+Coconut,Bihar,Monsoon,Sandy,927,23,1211,27,18029.77,7989.29
+Cashew,Bihar,Kharif,Red,1123,31,1290,46,19637.48,8748.68
+Apple,Bihar,Kharif,Black,1131,29,774,32,16498.86,9052.24
+Guava,Bihar,Kharif,Alluvial,1428,31,1122,26,19875.15,9748.24
+Wheat,Odisha,Kharif,Black,1478,38,1409,26,14543.14,3504.08
+Rice,Odisha,Monsoon,Black,1523,28,826,53,11271.81,3901.49
+Maize,Odisha,Kharif,Alluvial,709,24,996,45,10335.06,2179.66
+Cotton,Odisha,Kharif,Clay,1451,41,1723,54,17426.29,3986.1
+Sugarcane,Odisha,Rabi,Clay,1275,26,873,12,10816.16,3907.7
+Groundnut,Odisha,Kharif,Black,987,41,1688,45,16397.05,3618.84
+Soybean,Odisha,Kharif,Clay,617,41,1164,53,12369.01,3049.8
+Barley,Odisha,Rabi,Alluvial,1367,33,1761,44,18326.83,4820.67
+Pulses,Odisha,Rabi,Clay,1383,30,1008,45,13502.66,4998.0
+Tobacco,Odisha,Rabi,Clay,618,35,1064,49,12292.49,3665.87
+Chili,Odisha,Rabi,Alluvial,674,28,1757,16,16503.25,3863.08
+Tomato,Odisha,Kharif,Clay,554,26,1355,21,14052.67,3987.8
+Onion,Odisha,Zaid,Alluvial,1122,38,1056,41,14363.26,5438.52
+Peas,Odisha,Monsoon,Clay,1568,41,1682,13,19416.41,6513.07
+Carrot,Odisha,Kharif,Sandy,911,32,1702,32,18176.41,5477.23
+Potato,Odisha,Zaid,Clay,1130,24,1207,29,15626.58,5814.39
+Ginger,Odisha,Kharif,Loamy,861,29,1106,54,15001.53,5502.46
+Turmeric,Odisha,Zaid,Black,1506,30,1090,10,16407.31,7081.65
+Cabbage,Odisha,Rabi,Red,1058,28,1285,59,17187.33,6429.85
+Cauliflower,Odisha,Zaid,Black,860,30,847,42,13953.9,6289.47
+Cucumber,Odisha,Zaid,Alluvial,776,33,1052,15,14828.77,6325.2
+Pumpkin,Odisha,Rabi,Sandy,801,32,602,39,12545.51,6625.16
+Watermelon,Odisha,Zaid,Alluvial,1119,20,930,22,15487.5,7225.38
+Banana,Odisha,Zaid,Red,771,23,1159,35,16389.78,6987.5
+Mango,Odisha,Kharif,Clay,773,38,910,47,15435.04,7231.93
+Papaya,Odisha,Rabi,Black,1119,38,1396,43,19688.41,8232.38
+Pineapple,Odisha,Kharif,Sandy,1429,27,1764,51,23502.67,8892.92
+Coconut,Odisha,Zaid,Red,1332,30,1662,26,22286.13,8950.54
+Cashew,Odisha,Rabi,Alluvial,585,31,736,46,14664.03,7688.08
+Apple,Odisha,Zaid,Black,670,40,769,49,15610.9,8150.82
+Guava,Odisha,Zaid,Loamy,1289,24,1778,38,23762.97,9456.92
+Wheat,Assam,Kharif,Sandy,1239,28,1266,43,12907.1,3076.83
+Rice,Assam,Kharif,Clay,1479,39,1228,39,13737.62,3788.72
+Maize,Assam,Monsoon,Sandy,1217,36,873,54,11149.85,3488.22
+Cotton,Assam,Kharif,Loamy,823,20,713,10,8275.85,2688.82
+Sugarcane,Assam,Zaid,Sandy,814,30,1664,50,15397.62,3105.71
+Groundnut,Assam,Rabi,Sandy,1515,32,1332,13,14951.49,4570.89
+Soybean,Assam,Monsoon,Alluvial,598,31,881,28,9712.71,3137.58
+Barley,Assam,Monsoon,Sandy,1051,24,1004,23,11950.28,4038.79
+Pulses,Assam,Zaid,Sandy,1127,32,820,17,11511.29,4372.04
+Tobacco,Assam,Zaid,Red,1423,33,1074,13,14220.9,5311.25
+Chili,Assam,Kharif,Loamy,539,23,1593,38,15434.8,3591.02
+Tomato,Assam,Zaid,Loamy,789,36,1070,32,13133.86,4555.25
+Onion,Assam,Kharif,Red,1180,41,1279,16,15630.63,5480.29
+Peas,Assam,Monsoon,Loamy,841,34,1443,47,16655.19,4961.31
+Carrot,Assam,Monsoon,Clay,805,24,1136,57,14642.96,4886.34
+Potato,Assam,Zaid,Loamy,1570,41,1103,31,16509.71,6913.82
+Ginger,Assam,Kharif,Loamy,1437,29,631,43,13272.55,6582.59
+Turmeric,Assam,Zaid,Sandy,1225,36,1035,56,15768.86,6508.29
+Cabbage,Assam,Kharif,Red,1252,20,1162,45,16743.95,6802.33
+Cauliflower,Assam,Zaid,Sandy,603,34,1719,48,18914.26,5858.86
+Cucumber,Assam,Monsoon,Sandy,666,36,1362,50,17007.57,6188.54
+Pumpkin,Assam,Rabi,Red,744,22,1160,21,15637.54,6305.64
+Watermelon,Assam,Monsoon,Clay,1462,34,1723,41,21957.95,8147.68
+Banana,Assam,Kharif,Loamy,542,39,1087,23,15564.81,6573.71
+Mango,Assam,Kharif,Black,1227,38,1501,42,20616.26,8053.83
+Papaya,Assam,Kharif,Clay,782,35,989,49,16272.3,7559.27
+Pineapple,Assam,Monsoon,Black,1390,30,1712,29,22712.99,8887.69
+Coconut,Assam,Monsoon,Sandy,1545,38,912,46,18407.74,9402.32
+Cashew,Assam,Monsoon,Sandy,1514,38,1099,25,19377.57,9572.65
+Apple,Assam,Zaid,Red,830,24,739,26,15457.81,8291.67
+Guava,Assam,Kharif,Black,1345,24,717,42,17148.39,9354.16

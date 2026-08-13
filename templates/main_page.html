@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="notranslate scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <title>Crop Yield Prediction</title>
     
     <!-- Google Fonts: Plus Jakarta Sans for exactly replicating the modern look -->
@@ -37,15 +38,7 @@
             }
         }
     </script>
-    <!-- Custom Google Translate Styles -->
     <style>
-        /* Hide the default Google Translate widget */
-        .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body { top: 0px !important; }
-        .goog-logo-link { display: none !important; }
-        .goog-te-gadget { color: transparent !important; }
-        #google_translate_element { display: none; }
-        
         /* Hide scrollbar for Chrome, Safari and Opera */
         ::-webkit-scrollbar {
             display: none;
@@ -96,30 +89,22 @@
                     <a href="/custom_prediction" class="text-gray-800 font-bold hover:text-brand-700 transition-colors pb-1 text-sm flex items-center gap-1 drop-shadow-sm">
                         Prediction <i class="fa-solid fa-chevron-down text-[10px]"></i>
                     </a>
-                    <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                        <a href="/custom_prediction" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-t-xl font-medium">Custom Yield</a>
-                        <a href="/predict" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Visual Analysis</a>
+                    <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="/custom_prediction" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-t-xl font-medium">Custom Yield Prediction</a>
+                        <a href="/farmer_advisory" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Farmer Advisory Hub</a>
+                        <a href="/crop_recommendation" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">AI Crop Advisor</a>
+                        <a href="/government_schemes" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Government Schemes</a>
+                        <a href="/what_if" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">What-If Simulation</a>
+                        <a href="/resource_allocation" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Resource Allocation</a>
+                        <a href="/predict" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Visual Analytics</a>
+                        <a href="/compare" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">Region Compare</a>
                         <a href="/stock_management" class="block px-4 py-3 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 rounded-b-xl font-medium">Stock Insights</a>
                     </div>
                 </div>
             </nav>
 
-            <!-- CTA / Auth / Language -->
+            <!-- CTA / Auth -->
             <div class="hidden md:flex items-center gap-3">
-                <!-- Language Selector -->
-                <div class="relative group">
-                    <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-                        <i class="fa-solid fa-globe text-brand-600"></i> Language
-                    </button>
-                    <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
-                        <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
-                        <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
-                        <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
-                        <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
-                        <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
-                        <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
-                    </div>
-                </div>
 
                 {% if current_user.is_authenticated %}
                     <a href="/dashboard" class="text-gray-800 font-bold hover:text-brand-700 transition-colors text-sm px-2">Dashboard</a>
@@ -372,27 +357,7 @@
             });
         }
     </script>
-    <!-- Hidden Google Translate Element & Scripts -->
-    <div id="google_translate_element"></div>
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,hi,kn,ta,te,mr',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
 
-        // Custom Dropdown Logic
-        function changeLanguage(langCode) {
-            var select = document.querySelector('.goog-te-combo');
-            if (select) {
-                select.value = langCode;
-                select.dispatchEvent(new Event('change'));
-            }
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>

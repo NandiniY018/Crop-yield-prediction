@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Model Performance Dashboard - AgriPredict AI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { 
+                        brand: { 
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 
+                            600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16' 
+                        } 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] font-sans text-slate-800 min-h-screen pb-20 selection:bg-brand-500 selection:text-white">
+
+    <!-- Unified Navbar -->
+    <nav class="bg-white/90 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 text-xl font-extrabold text-slate-900 tracking-tight">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <span>Agri<span class="text-brand-600">Predict</span></span>
+            </a>
+            <div class="flex items-center gap-3 flex-wrap">
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Home</a>
+                <a href="/predict" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Analytics</a>
+                <a href="/custom_prediction" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Prediction</a>
+                <a href="/farmer_advisory" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Farmer Hub</a>
+                <a href="/crop_recommendation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Crop Advisor</a>
+                <a href="/government_schemes" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Govt Schemes</a>
+                <a href="/agronomy_calendar" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Task Calendar</a>
+                <a href="/fertilizer_calculator" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">NPK Calculator</a>
+                <a href="/what_if" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">What-If</a>
+                <a href="/upload_dataset" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Dataset Analysis</a>
+                <a href="/resource_allocation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Resources</a>
+                <a href="/model_performance" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-2 rounded-xl">ML Performance</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+        
+        <!-- Header Banner -->
+        <div class="mb-10 text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/60 text-brand-800 text-xs font-extrabold tracking-wide uppercase mb-3 border border-brand-200/60">
+                Transparent Machine Learning Pipeline
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">ML Model Evaluation & Feature Importance</h1>
+            <p class="text-slate-500 font-medium text-sm sm:text-base leading-relaxed">Empirical statistical evaluation of {{ metrics.name }} trained on 8 agricultural dimensions.</p>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Active Production Model</span>
+                <h3 class="text-2xl font-extrabold text-emerald-600">{{ metrics.name }}</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">Highest accuracy validated model</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">R² Score (Variance Explained)</span>
+                <h3 class="text-3xl font-extrabold text-slate-900">{{ metrics.r2 }}%</h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">Cross-validated goodness of fit</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Mean Absolute Error (MAE)</span>
+                <h3 class="text-3xl font-extrabold text-slate-900">{{ metrics.mae }} <span class="text-sm font-semibold text-slate-400">kg</span></h3>
+                <p class="text-xs text-slate-500 font-medium mt-1">RMSE: {{ metrics.rmse }} kg | MAPE: {{ metrics.mape }}%</p>
+            </div>
+        </div>
+
+        <!-- Multi-Model Benchmark Comparison Table -->
+        {% if model_comparison %}
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 mb-10">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Multi-Model Regressor Benchmark Suite</h3>
+                    <p class="text-xs text-slate-500 font-medium">Empirical test set evaluation across 4 candidate machine learning architectures.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
+                    Auto-Selected: {{ metrics.name }}
+                </span>
+            </div>
+            <div class="overflow-x-auto border border-slate-100 rounded-2xl">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100/70 text-slate-600 font-bold uppercase text-[11px] tracking-wider">
+                            <th class="p-3.5">Model Architecture</th>
+                            <th class="p-3.5">RMSE (kg)</th>
+                            <th class="p-3.5">MAE (kg)</th>
+                            <th class="p-3.5">R² Score (%)</th>
+                            <th class="p-3.5">MAPE (%)</th>
+                            <th class="p-3.5">Deployment Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                        {% for m in model_comparison %}
+                        <tr class="hover:bg-slate-50/80 transition-colors {% if m.status == 'Active Production Model' %}bg-emerald-50/40{% endif %}">
+                            <td class="p-3.5 font-bold text-slate-900 flex items-center gap-2">
+                                {% if m.status == 'Active Production Model' %}
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                {% else %}
+                                <i class="fa-solid fa-microchip text-slate-400"></i>
+                                {% endif %}
+                                {{ m.name }}
+                            </td>
+                            <td class="p-3.5">{{ m.rmse }} kg</td>
+                            <td class="p-3.5">{{ m.mae }} kg</td>
+                            <td class="p-3.5 font-bold {% if m.r2 > 80 %}text-emerald-700{% else %}text-slate-700{% endif %}">{{ m.r2 }}%</td>
+                            <td class="p-3.5">{{ m.mape }}%</td>
+                            <td class="p-3.5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold 
+                                    {% if m.status == 'Active Production Model' %}
+                                        bg-emerald-100 text-emerald-800 border border-emerald-200
+                                    {% else %}
+                                        bg-slate-100 text-slate-600
+                                    {% endif %}">
+                                    {{ m.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <div id="featChart" class="w-full h-[460px]"></div>
+                <script>
+                    var featData = {{ feat_chart_json|safe }};
+                    Plotly.newPlot('featChart', featData.data, featData.layout, {responsive: true});
+                </script>
+            </div>
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+                <div id="evalChart" class="w-full h-[460px]"></div>
+                <script>
+                    var evalData = {{ eval_chart_json|safe }};
+                    Plotly.newPlot('evalChart', evalData.data, evalData.layout, {responsive: true});
+                </script>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

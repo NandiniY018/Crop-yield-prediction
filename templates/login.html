@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="notranslate scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <title>Login - Crop Yield Prediction</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,33 +22,11 @@
             }
         }
     </script>
-    <!-- Custom Google Translate Styles -->
-    <style>
-        .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body { top: 0px !important; }
-        .goog-logo-link { display: none !important; }
-        .goog-te-gadget { color: transparent !important; }
-        #google_translate_element { display: none; }
-    </style>
+
 </head>
 <body class="bg-brand-50 font-sans text-gray-800 h-screen flex flex-col items-center justify-center relative">
 
-    <!-- Language Selector (Top Right) -->
-    <div class="absolute top-6 right-6 z-50">
-        <div class="relative group">
-            <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-white shadow-sm hover:bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-                <i class="fa-solid fa-globe text-brand-600"></i> Language
-            </button>
-            <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden">
-                <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
-                <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
-                <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
-                <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
-                <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
-                <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
-            </div>
-        </div>
-    </div>    <div class="mb-8 text-center">
+    <div class="mb-8 text-center">
         <a href="/" class="inline-flex items-center gap-2 text-2xl font-extrabold text-brand-800 tracking-tight">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md">
                 <i class="fa-solid fa-leaf text-xl"></i>
@@ -90,26 +69,6 @@
             Don't have an account? <a href="/signup" class="text-brand-600 font-bold hover:text-brand-700 underline underline-offset-4">Sign up for free</a>
         </div>
     </div>
-
-    <!-- Hidden Google Translate Element & Scripts -->
-    <div id="google_translate_element"></div>
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,hi,kn,ta,te,mr',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-        function changeLanguage(langCode) {
-            var select = document.querySelector('.goog-te-combo');
-            if (select) {
-                select.value = langCode;
-                select.dispatchEvent(new Event('change'));
-            }
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>

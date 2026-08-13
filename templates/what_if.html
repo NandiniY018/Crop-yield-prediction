@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What-If Scenario Simulation - AgriPredict AI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { 
+                        brand: { 
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 
+                            600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16' 
+                        } 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] font-sans text-slate-800 min-h-screen pb-20 selection:bg-brand-500 selection:text-white">
+
+    <!-- Unified Navbar -->
+    <nav class="bg-white/90 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 text-xl font-extrabold text-slate-900 tracking-tight">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <span>Agri<span class="text-brand-600">Predict</span></span>
+            </a>
+            <div class="flex items-center gap-3 flex-wrap">
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Home</a>
+                <a href="/predict" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Analytics</a>
+                <a href="/custom_prediction" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Prediction</a>
+                <a href="/what_if" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-2 rounded-xl">What-If Simulation</a>
+                <a href="/compare" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Compare</a>
+                <a href="/stock_management" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Inventory</a>
+                <a href="/resource_allocation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+        
+        <!-- Title Header -->
+        <div class="mb-10 text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/60 text-brand-800 text-xs font-extrabold tracking-wide uppercase mb-3 border border-brand-200/60">
+                Machine Learning Scenario Engine
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">What-If Scenario Simulation</h1>
+            <p class="text-slate-500 font-medium text-sm sm:text-base leading-relaxed">Simulate how climate shifts, fertilizer adjustments, and water variations directly impact your projected harvest yield.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Controls Panel (Left 5 Cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100">
+                <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-4 mb-6">
+                    Simulation Parameters
+                </h2>
+
+                <form method="POST" action="/what_if" class="space-y-5">
+                    
+                    <!-- Crop & Region -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Crop</label>
+                            <select name="CropType" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800">
+                                {% for c in crop_types %}
+                                    <option value="{{ c }}" {% if c == crop_type %}selected{% endif %}>{{ c }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">State</label>
+                            <select name="Region" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800">
+                                {% for r in regions %}
+                                    <option value="{{ r }}" {% if r == region %}selected{% endif %}>{{ r }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Baseline Input Baseline values -->
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-3">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Baseline Conditions</div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <span class="text-slate-500 block">Rainfall</span>
+                                <input type="number" step="0.1" name="Rainfall" value="{{ rainfall }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Fertilizer (kg)</span>
+                                <input type="number" step="0.1" name="FertilizerUsed" value="{{ fertilizer }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Temperature (°C)</span>
+                                <input type="number" step="0.1" name="Temperature" value="{{ temperature }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Pesticides (kg)</span>
+                                <input type="number" step="0.1" name="PesticidesUsed" value="{{ pesticides }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scenario Delta Adjustments -->
+                    <div class="p-4 bg-brand-50/60 rounded-2xl border border-brand-200/70 space-y-4">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-brand-900">What-If Delta Adjustments</div>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>Rainfall Shift (mm)</span>
+                                <span class="text-brand-700 font-extrabold">{{ "%+.1f"|format(delta_rainfall) }} mm</span>
+                            </div>
+                            <input type="range" min="-100" max="200" step="5" name="DeltaRainfall" value="{{ delta_rainfall }}" oninput="this.previousElementSibling.children[1].innerText = (this.value >= 0 ? '+' : '') + this.value + ' mm'" class="w-full accent-brand-600 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>Fertilizer Shift (kg)</span>
+                                <span class="text-brand-700 font-extrabold">{{ "%+.1f"|format(delta_fert) }} kg</span>
+                            </div>
+                            <input type="range" min="-100" max="150" step="5" name="DeltaFertilizer" value="{{ delta_fert }}" oninput="this.previousElementSibling.children[1].innerText = (this.value >= 0 ? '+' : '') + this.value + ' kg'" class="w-full accent-brand-600 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>Temperature Shift (°C)</span>
+                                <span class="text-brand-700 font-extrabold">{{ "%+.1f"|format(delta_temp) }} °C</span>
+                            </div>
+                            <input type="range" min="-10" max="10" step="0.5" name="DeltaTemperature" value="{{ delta_temp }}" oninput="this.previousElementSibling.children[1].innerText = (this.value >= 0 ? '+' : '') + this.value + ' °C'" class="w-full accent-brand-600 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-black text-white font-extrabold py-3.5 px-4 rounded-2xl transition-all shadow-md text-xs active:scale-[0.99]">
+                        Run What-If Simulation
+                    </button>
+                </form>
+            </div>
+
+            <!-- Simulation Results Dashboard (Right 7 Cols) -->
+            <div class="lg:col-span-7">
+                {% if simulation_result %}
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100 space-y-6">
+                    
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700 bg-brand-100 px-2.5 py-1 rounded-md">
+                                Simulation Result
+                            </span>
+                            <h2 class="text-xl font-extrabold text-slate-900 mt-2">{{ crop_type }} in {{ region }}</h2>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-extrabold {% if simulation_result.yield_delta >= 0 %}text-emerald-600{% else %}text-red-600{% endif %}">
+                                {{ "%+.0f"|format(simulation_result.yield_delta) }} kg
+                            </span>
+                            <span class="block text-xs font-extrabold text-slate-500">
+                                ({{ "%+.1f"|format(simulation_result.pct_change) }}% Yield Shift)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Grid Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Baseline Yield</span>
+                            <h3 class="text-xl font-extrabold text-slate-800">{{ "{:,.0f}".format(simulation_result.baseline_yield) }} kg</h3>
+                        </div>
+                        <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200/80">
+                            <span class="text-[10px] uppercase font-bold text-emerald-700 block mb-1">Simulated Scenario Yield</span>
+                            <h3 class="text-xl font-extrabold text-emerald-950">{{ "{:,.0f}".format(simulation_result.simulated_yield) }} kg</h3>
+                        </div>
+                    </div>
+
+                    <!-- Financial Impact Banner -->
+                    <div class="p-4 rounded-2xl border flex items-center justify-between text-xs font-semibold
+                        {% if simulation_result.revenue_delta >= 0 %} bg-emerald-50 border-emerald-200 text-emerald-950 {% else %} bg-red-50 border-red-200 text-red-950 {% endif %}">
+                        <span>Projected Market Revenue Impact:</span>
+                        <strong class="text-sm font-extrabold">₹{{ simulation_result.formatted_revenue_delta }}</strong>
+                    </div>
+
+                    <!-- Plotly Comparison Chart -->
+                    <div id="simChart" class="w-full h-72"></div>
+                    <script>
+                        var chartData = {{ simulation_result.sim_chart_json|safe }};
+                        Plotly.newPlot('simChart', chartData.data, chartData.layout);
+                    </script>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/60 text-xs text-slate-500 font-medium">
+                        <strong>Model Physics Note:</strong> This simulation evaluates Random Forest decision thresholds on altered features. Results serve as a decision-support guide and not a guaranteed harvest outcome.
+                    </div>
+
+                </div>
+                {% else %}
+                <div class="bg-white rounded-3xl p-12 text-center border border-slate-100 border-dashed min-h-[460px] flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-3xl flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-2">Adjust Parameters to Simulate</h3>
+                    <p class="text-slate-500 text-xs max-w-sm">Use the left panel sliders to modify rainfall, fertilizer, or temperature and click "Run What-If Simulation".</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

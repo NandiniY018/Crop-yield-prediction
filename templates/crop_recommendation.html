@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Recommendation Engine - AgriPredict AI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { 
+                        brand: { 
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 
+                            600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16' 
+                        } 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] font-sans text-slate-800 min-h-screen pb-20 selection:bg-brand-500 selection:text-white">
+
+    <!-- Unified Navbar -->
+    <nav class="bg-white/90 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 text-xl font-extrabold text-slate-900 tracking-tight">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-leaf text-lg"></i>
+                </div>
+                <span>Agri<span class="text-brand-600">Predict</span></span>
+            </a>
+            <div class="flex items-center gap-3 flex-wrap">
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Home</a>
+                <a href="/predict" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Analytics</a>
+                <a href="/custom_prediction" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Prediction</a>
+                <a href="/crop_recommendation" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-2 rounded-xl">Crop Advisor</a>
+                <a href="/what_if" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">What-If Simulation</a>
+                <a href="/resource_allocation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Resources</a>
+                <a href="/model_performance" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">ML Performance</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+        
+        <!-- Header Banner -->
+        <div class="mb-10 text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/60 text-brand-800 text-xs font-extrabold tracking-wide uppercase mb-3 border border-brand-200/60">
+                Real-Time Crop Selection Engine
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">AI Optimal Crop Advisor</h1>
+            <p class="text-slate-500 font-medium text-sm sm:text-base leading-relaxed">Enter your farm region, soil type, and current climate conditions to get the top 3 highest-yielding crop recommendations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form (Left 5 Cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100">
+                <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-4 mb-6">
+                    Farm & Climate Inputs
+                </h2>
+
+                <form method="POST" action="/crop_recommendation" class="space-y-5">
+                    
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">State / Region</label>
+                        <select name="Region" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs font-bold text-slate-800">
+                            {% for r in regions %}
+                                <option value="{{ r }}" {% if r == selected_region %}selected{% endif %}>{{ r }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Season</label>
+                            <select name="Season" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800">
+                                {% for s in seasons %}
+                                    <option value="{{ s }}" {% if s == selected_season %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Soil Composition</label>
+                            <select name="SoilType" class="w-full px-3 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800">
+                                {% for st in soil_types %}
+                                    <option value="{{ st }}" {% if st == selected_soil %}selected{% endif %}>{{ st }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Rainfall (mm)</label>
+                            <input type="number" step="0.1" name="Rainfall" value="{{ rainfall }}" class="w-full px-3 py-3 rounded-2xl border border-slate-200 font-semibold text-xs text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Temp (°C)</label>
+                            <input type="number" step="0.1" name="Temperature" value="{{ temperature }}" class="w-full px-3 py-3 rounded-2xl border border-slate-200 font-semibold text-xs text-slate-800">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Fertilizer (kg)</label>
+                            <input type="number" step="0.1" name="FertilizerUsed" value="{{ fertilizer }}" class="w-full px-3 py-3 rounded-2xl border border-slate-200 font-semibold text-xs text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pesticides (kg)</label>
+                            <input type="number" step="0.1" name="PesticidesUsed" value="{{ pesticides }}" class="w-full px-3 py-3 rounded-2xl border border-slate-200 font-semibold text-xs text-slate-800">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-700 hover:to-emerald-700 text-white font-extrabold py-4 px-4 rounded-2xl transition-all shadow-lg shadow-brand-600/30 text-xs active:scale-[0.99]">
+                        Calculate Top Crop Pairings
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output Panel (Right 7 Cols) -->
+            <div class="lg:col-span-7">
+                {% if recommendations %}
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100 space-y-6">
+                    
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700 bg-brand-100 px-2.5 py-1 rounded-md">
+                                Recommended Crop Pairings
+                            </span>
+                            <h2 class="text-xl font-extrabold text-slate-900 mt-2">Optimal Crops for {{ selected_region }}</h2>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-400">Ranked by Model ROI</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        {% for rec in recommendations %}
+                        <div class="p-5 rounded-2xl border shadow-xs transition-all flex items-center justify-between gap-4
+                            {% if loop.index == 1 %} bg-gradient-to-br from-emerald-50 to-teal-50/60 border-emerald-200/80 {% else %} bg-slate-50/80 border-slate-200/70 {% endif %}">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-2xl shrink-0 font-extrabold text-sm flex items-center justify-center
+                                    {% if loop.index == 1 %} bg-brand-600 text-white shadow-md shadow-brand-600/20 {% else %} bg-slate-200 text-slate-700 {% endif %}">
+                                    #{{ loop.index }}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="text-lg font-extrabold text-slate-900">{{ rec.crop }}</h3>
+                                        {% if loop.index == 1 %}
+                                        <span class="bg-emerald-200 text-emerald-950 text-[10px] px-2 py-0.5 rounded-md font-extrabold uppercase">Top Choice</span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="text-xs text-slate-500 font-medium mt-0.5">Est. Mandi Rate: ₹{{ "%.2f"|format(rec.est_price) }}/kg</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-right shrink-0">
+                                <h4 class="text-lg font-extrabold text-slate-900">{{ "{:,.0f}".format(rec.predicted_yield) }} kg</h4>
+                                <span class="text-xs font-extrabold text-brand-700">₹{{ "{:,.0f}".format(rec.est_revenue) }} Rev</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/60 text-xs text-slate-500 font-medium">
+                        <strong>Decision Support Rule:</strong> These top 3 crops are evaluated by testing your local climate and soil features against all 19 model crop commodities.
+                    </div>
+
+                </div>
+                {% else %}
+                <div class="bg-white rounded-3xl p-12 text-center border border-slate-100 border-dashed min-h-[460px] flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-3xl flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-2">Awaiting Farm Inputs</h3>
+                    <p class="text-slate-500 text-xs max-w-sm">Select your region, soil type, and current weather inputs on the left to calculate top crop recommendations.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

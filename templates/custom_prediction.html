@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="notranslate scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Yield Prediction - Crop Yield Prediction</title>
+    <meta name="google" content="notranslate">
+    <title>Custom Yield Prediction - AgriPredict AI</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,218 +20,418 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-                    colors: { brand: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' } }
+                    colors: { 
+                        brand: { 
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 500: '#22c55e', 
+                            600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16' 
+                        } 
+                    }
                 }
             }
         }
     </script>
-    <!-- Custom Google Translate Styles -->
-    <style>
-        .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body { top: 0px !important; }
-        .goog-logo-link { display: none !important; }
-        .goog-te-gadget { color: transparent !important; }
-        #google_translate_element { display: none; }
-    </style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-800 min-h-screen">
+<body class="bg-[#f8fafc] font-sans text-slate-800 min-h-screen pb-20 selection:bg-brand-500 selection:text-white">
 
-    <!-- Navbar -->
-    <nav class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+    <!-- Unified Navbar -->
+    <nav class="bg-white/90 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 transition-all">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5 text-xl font-extrabold text-brand-800 tracking-tight">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm">
+            <a href="/" class="flex items-center gap-3 text-xl font-extrabold text-slate-900 tracking-tight">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
                     <i class="fa-solid fa-leaf text-lg"></i>
                 </div>
-                AgriPredict
+                <span>Agri<span class="text-brand-600">Predict</span></span>
             </a>
-            <div class="flex items-center gap-4">
-                <!-- Language Selector -->
-                <div class="relative group">
-                    <button class="flex items-center gap-1.5 text-sm font-bold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-                        <i class="fa-solid fa-globe text-brand-600"></i> Language
-                    </button>
-                    <div class="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
-                        <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">English</button>
-                        <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">हिंदी (Hindi)</button>
-                        <button onclick="changeLanguage('kn')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">ಕನ್ನಡ (Kannada)</button>
-                        <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">தமிழ் (Tamil)</button>
-                        <button onclick="changeLanguage('te')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium border-b border-gray-50">తెలుగు (Telugu)</button>
-                        <button onclick="changeLanguage('mr')" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 font-medium">मराठी (Marathi)</button>
-                    </div>
-                </div>
-
-                {% if current_user.is_authenticated %}
-                    <a href="/dashboard" class="text-sm font-bold text-gray-600 hover:text-brand-700 transition-colors">Dashboard</a>
-                {% endif %}
-                <a href="/" class="text-sm font-bold text-gray-600 hover:text-brand-700 transition-colors"><i class="fa-solid fa-arrow-left mr-1"></i> Back Home</a>
+            <div class="flex items-center gap-3 flex-wrap">
+                <a href="/" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Home</a>
+                <a href="/custom_prediction" class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-2 rounded-xl">Prediction</a>
+                <a href="/farmer_advisory" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Farmer Hub</a>
+                <a href="/crop_recommendation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Crop Advisor</a>
+                <a href="/government_schemes" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Govt Schemes</a>
+                <a href="/agronomy_calendar" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Task Calendar</a>
+                <a href="/fertilizer_calculator" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">NPK Calculator</a>
+                <a href="/what_if" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">What-If</a>
+                <a href="/upload_dataset" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Dataset Analysis</a>
+                <a href="/resource_allocation" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl">Resources</a>
             </div>
         </div>
     </nav>
 
     <main class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
         
-        <div class="mb-10 text-center">
-            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">Custom Yield Prediction</h1>
-            <p class="text-gray-500 max-w-2xl mx-auto font-medium">Enter your farm's parameters to receive an AI-powered yield prediction, demand forecast, and optimal agricultural recommendations.</p>
+        <!-- Header Title Banner -->
+        <div class="mb-10 text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/60 text-brand-800 text-xs font-extrabold tracking-wide uppercase mb-3 border border-brand-200/60">
+                Random Forest ML Engine (R² Score: {{ model_metrics.r2 }}% | MAE: {{ model_metrics.mae }} kg)
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">Custom Yield Prediction</h1>
+            <p class="text-slate-500 font-medium text-sm sm:text-base leading-relaxed">Enter your agricultural inputs to calculate high-precision harvest forecasts, regional demand balances, and real-time advisory actions.</p>
         </div>
 
-        <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex flex-col lg:flex-row gap-8 items-start relative">
             
-            <!-- Input Form (Left) -->
-            <div class="w-full lg:w-5/12 bg-white rounded-[2rem] p-8 shadow-xl border border-gray-100 h-fit">
-                <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-brand-600"></i> Parameters
-                </h2>
+            <!-- Static Form Card (Left Side) -->
+            <div class="w-full lg:w-5/12 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 border border-slate-100 lg:sticky lg:top-24 h-fit">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+                    <h2 class="text-lg font-extrabold text-slate-900">
+                        Farm Inputs
+                    </h2>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">8 Parameters</span>
+                </div>
 
                 <form method="POST" action="/custom_prediction" class="space-y-5">
                     
+                    <!-- Region / State -->
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1.5">Region</label>
-                        <select name="Region" id="Region" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-gray-50 font-medium text-gray-700">
-                            <option value="" disabled selected>Select Region</option>
-                            {% for region in regions %}
-                                <option value="{{ region }}">{{ region }}</option>
-                            {% endfor %}
-                        </select>
-                        <p class="text-xs text-brand-600 mt-1.5 font-medium flex items-center gap-1" id="weather-status">
-                            <i class="fa-solid fa-cloud-sun"></i> Select a region to auto-fetch live weather
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            State / Region
+                        </label>
+                        <div class="relative">
+                            <select name="Region" id="Region" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/70 font-bold text-slate-800 transition-all appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select State</option>
+                                {% for region in regions %}
+                                    <option value="{{ region }}">{{ region }}</option>
+                                {% endfor %}
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+                        <p class="text-xs text-brand-600 mt-2 font-bold" id="weather-status">
+                            Select a state to auto-fetch live weather
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <!-- Crop & Season -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Crop Type</label>
-                            <select name="CropType" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-gray-50 font-medium text-gray-700">
-                                {% for crop in crop_types %}
-                                    <option value="{{ crop }}">{{ crop }}</option>
-                                {% endfor %}
-                            </select>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Crop Commodity
+                            </label>
+                            <div class="relative">
+                                <select name="CropType" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all appearance-none cursor-pointer">
+                                    {% for crop in crop_types %}
+                                        <option value="{{ crop }}">{{ crop }}</option>
+                                    {% endfor %}
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-slate-400 text-xs pointer-events-none"></i>
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Season</label>
-                            <select name="Season" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-gray-50 font-medium text-gray-700">
-                                {% for season in seasons %}
-                                    <option value="{{ season }}">{{ season }}</option>
-                                {% endfor %}
-                            </select>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Season
+                            </label>
+                            <div class="relative">
+                                <select name="Season" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all appearance-none cursor-pointer">
+                                    {% for season in seasons %}
+                                        <option value="{{ season }}">{{ season }}</option>
+                                    {% endfor %}
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-slate-400 text-xs pointer-events-none"></i>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- Soil Type -->
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1.5">Soil Type</label>
-                        <select name="SoilType" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-gray-50 font-medium text-gray-700">
-                            {% for soil in soil_types %}
-                                <option value="{{ soil }}">{{ soil }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Rainfall (mm)</label>
-                            <input type="number" step="0.1" name="Rainfall" id="Rainfall" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 bg-gray-50 font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Temperature (°C)</label>
-                            <input type="number" step="0.1" name="Temperature" id="Temperature" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 bg-gray-50 font-medium">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Soil Composition
+                        </label>
+                        <div class="relative">
+                            <select name="SoilType" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all appearance-none cursor-pointer">
+                                {% for soil in soil_types %}
+                                    <option value="{{ soil }}">{{ soil }}</option>
+                                {% endfor %}
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-slate-400 text-xs pointer-events-none"></i>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <!-- Rainfall & Temperature -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Fertilizer (kg)</label>
-                            <input type="number" step="0.1" name="FertilizerUsed" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 bg-gray-50 font-medium">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Rainfall (mm)
+                            </label>
+                            <input type="number" step="0.1" name="Rainfall" id="Rainfall" required placeholder="e.g. 120.0" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1.5">Pesticides (kg)</label>
-                            <input type="number" step="0.1" name="PesticidesUsed" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 bg-gray-50 font-medium">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Temp (°C)
+                            </label>
+                            <input type="number" step="0.1" name="Temperature" id="Temperature" required placeholder="e.g. 28.5" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all">
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-microchip"></i> Run AI Prediction
+                    <!-- Fertilizer & Pesticides -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Fertilizer (kg)
+                            </label>
+                            <input type="number" step="0.1" name="FertilizerUsed" required placeholder="e.g. 150.0" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Pesticides (kg)
+                            </label>
+                            <input type="number" step="0.1" name="PesticidesUsed" required placeholder="e.g. 12.0" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-brand-500 bg-slate-50/70 font-semibold text-slate-800 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- CTA Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-700 hover:to-emerald-700 text-white font-extrabold py-4 px-4 rounded-2xl transition-all shadow-lg shadow-brand-600/30 hover:shadow-xl hover:shadow-brand-600/40 mt-6 flex items-center justify-center gap-2.5 text-base active:scale-[0.99]">
+                        Generate AI Prediction
                     </button>
                 </form>
             </div>
 
-            <!-- Results (Right) -->
+            <!-- Results Output Dashboard (Right Side) -->
             <div class="w-full lg:w-7/12">
                 {% if error_message %}
-                <div class="bg-red-50 text-red-600 p-4 rounded-xl border border-red-100 font-bold flex items-center gap-2 mb-6">
-                    <i class="fa-solid fa-triangle-exclamation"></i> {{ error_message }}
+                <div class="bg-red-50 text-red-700 p-4 rounded-2xl border border-red-200 font-bold flex items-center gap-3 mb-6 shadow-sm">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-wider opacity-80">Calculation Error</h4>
+                        <p class="text-sm mt-0.5">{{ error_message }}</p>
+                    </div>
                 </div>
                 {% endif %}
 
                 {% if prediction %}
-                <div id="report-content" class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
+                <div id="report-content" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden space-y-6">
                     
-                    <!-- Header -->
-                    <div class="bg-brand-800 p-8 text-white">
-                        <div class="flex justify-between items-start">
+                    <!-- Sleek Dark Hero Banner -->
+                    <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 p-6 sm:p-8 text-white relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 relative z-10">
                             <div>
-                                <div class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-4">
-                                    <i class="fa-solid fa-chart-simple"></i> Prediction Result
+                                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider uppercase mb-3 text-brand-300 border border-white/10">
+                                    {{ selected_crop or 'Crop' }} Yield Report
                                 </div>
-                                <h2 class="text-4xl font-extrabold tracking-tight">{{ "%.2f"|format(prediction) }} <span class="text-xl font-medium opacity-80">kg</span></h2>
-                                <p class="text-brand-100 mt-1 font-medium">Estimated Inventory Yield</p>
+                                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">{{ "%.0f"|format(prediction) }} <span class="text-base font-semibold text-slate-300">kg Harvest</span></h2>
+                                <p class="text-slate-300 mt-2 text-xs font-semibold flex items-center gap-2 flex-wrap opacity-90">
+                                    <span class="bg-white/10 px-2.5 py-1 rounded-lg">{{ selected_region or 'Region' }}</span>
+                                    <span class="bg-white/10 px-2.5 py-1 rounded-lg">{{ selected_season or 'Season' }}</span>
+                                    <span class="bg-white/10 px-2.5 py-1 rounded-lg">{{ selected_soil or 'Soil' }}</span>
+                                </p>
                             </div>
-                            <div class="text-right">
-                                <div class="text-sm text-brand-200 font-medium mb-1">Forecasted Demand</div>
-                                <div class="text-2xl font-bold">{{ "%.2f"|format(demand) }} kg</div>
+                            
+                            <!-- Header Action Controls -->
+                            <div class="flex flex-col items-end gap-3 shrink-0">
+                                <button onclick="downloadPDF()" class="bg-white/15 hover:bg-white/25 text-white font-extrabold px-4 py-2 rounded-xl transition-all border border-white/15 text-xs flex items-center gap-2 shadow-xs">
+                                    <i class="fa-solid fa-file-pdf text-red-400"></i> Download PDF
+                                </button>
+
+                                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3 px-4 rounded-2xl border border-white/10 text-xs">
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px] uppercase tracking-wider font-bold">Demand</span>
+                                        <span class="font-extrabold text-sm text-white">{{ "%.0f"|format(demand) }} kg</span>
+                                    </div>
+                                    <div class="w-px h-7 bg-white/15"></div>
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px] uppercase tracking-wider font-bold">Mandi Surplus</span>
+                                        <span class="font-extrabold text-sm {% if prediction >= demand %}text-emerald-400{% else %}text-red-400{% endif %}">
+                                            {{ "%+.0f"|format(prediction - demand) }} kg
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Body -->
-                    <div class="p-8">
-                        <!-- Status Badge -->
-                        <div class="mb-8">
-                            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Inventory Status</h3>
-                            {% if stock_status == 'Optimal Stock' %}
-                                <div class="inline-flex items-center gap-2 bg-green-50 text-green-700 border border-green-200 px-4 py-2 rounded-xl font-bold">
-                                    <i class="fa-solid fa-check-circle text-lg"></i> Perfectly Aligned with Demand
-                                </div>
-                            {% elif stock_status == 'Understock' %}
-                                <div class="inline-flex items-center gap-2 bg-red-50 text-red-700 border border-red-200 px-4 py-2 rounded-xl font-bold">
-                                    <i class="fa-solid fa-triangle-exclamation text-lg"></i> High Risk: Understock Expected
-                                </div>
-                            {% else %}
-                                <div class="inline-flex items-center gap-2 bg-yellow-50 text-yellow-700 border border-yellow-200 px-4 py-2 rounded-xl font-bold">
-                                    <i class="fa-solid fa-arrow-trend-up text-lg"></i> Overstock Expected
-                                </div>
-                            {% endif %}
+                    <!-- Dashboard Content Body -->
+                    <div class="px-6 pb-6 space-y-6">
+                        
+                        <!-- Executive Summary Banner -->
+                        <div class="p-4 rounded-2xl border flex items-center justify-between gap-3 text-xs font-semibold shadow-xs
+                            {% if prediction >= demand %} bg-emerald-50/90 border-emerald-200/90 text-emerald-950 {% else %} bg-red-50/90 border-red-200/90 text-red-950 {% endif %}">
+                            <div class="flex items-center gap-3">
+                                <span>
+                                    {% if prediction >= demand %}
+                                        <strong>High Surplus Forecast:</strong> Harvest exceeds {{ selected_region }} market demand by <strong>+{{ "%.0f"|format(prediction - demand) }} kg</strong>. Strong position for Mandi trade.
+                                    {% else %}
+                                        <strong>Shortfall Alert:</strong> Harvest is <strong>{{ "%.0f"|format(demand - prediction) }} kg</strong> below {{ selected_region }} market demand. Implement recommended agronomy steps.
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <span class="shrink-0 font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl text-[10px]
+                                {% if prediction >= demand %} bg-emerald-200/90 text-emerald-950 {% else %} bg-red-200/90 text-red-950 {% endif %}">
+                                {% if prediction >= demand %}Surplus{% else %}Deficit{% endif %}
+                            </span>
                         </div>
 
-                        <!-- Recommendations -->
-                        {% if recommendations %}
-                        <div class="mb-8">
-                            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">AI Agronomy Recommendations</h3>
-                            <div class="space-y-3">
-                                {% for rec in recommendations %}
-                                <div class="bg-brand-50 border-l-4 border-brand-500 p-4 rounded-r-xl">
-                                    <p class="text-sm text-brand-900 font-medium">{{ rec }}</p>
+                        <!-- 4 Core Agronomy & Historical Benchmark KPI Cards -->
+                        {% if extra_info %}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                            <!-- Card 1: Mandi Financials -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                                    <span>Mandi Net Profit</span>
+                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-md font-extrabold">₹{{ "%.2f"|format(extra_info.crop_price) }}/kg</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-extrabold text-slate-900">₹{{ "{:,.0f}".format(extra_info.net_profit) }}</h4>
+                                    <p class="text-[10px] text-slate-500 font-medium mt-1">Gross: ₹{{ "{:,.0f}".format(extra_info.estimated_revenue) }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Historical Benchmark -->
+                            {% if historical_avg %}
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                                    <span>Regional Baseline</span>
+                                    <span class="{% if pct_diff_historical >= 0 %}bg-emerald-100 text-emerald-800{% else %}bg-red-100 text-red-800{% endif %} text-[10px] px-2 py-0.5 rounded-md font-extrabold">
+                                        {{ "%+.1f"|format(pct_diff_historical) }}%
+                                    </span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-extrabold text-slate-900">{{ "{:,.0f}".format(historical_avg) }} kg</h4>
+                                    <p class="text-[10px] text-slate-500 font-medium mt-1">Avg for {{ selected_crop }} in {{ selected_region }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Card 3: Planting Window -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                                    <span>Sowing Calendar</span>
+                                    <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-md font-extrabold">{{ extra_info.water_deficit|round(1) }} mm deficit</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-slate-900 leading-snug">{{ extra_info.sowing_window }}</h4>
+                                    <p class="text-[10px] text-slate-500 font-medium mt-1">Harvest: {{ extra_info.harvest_window }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Soil Nutrition -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                                    <span>Soil & Eco Rating</span>
+                                    <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-md font-extrabold">{{ extra_info.eco_score }}/100 Eco</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-slate-900 leading-snug">{{ extra_info.npk_recommendation }}</h4>
+                                    <p class="text-[10px] text-slate-500 font-medium mt-1">Recommended Soil N-P-K</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Explainable AI (XAI) & Confidence Bounds -->
+                        {% if xai_features %}
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/70 shadow-xs">
+                            <div class="flex items-center justify-between flex-wrap gap-2 mb-3 border-b border-slate-200/60 pb-2.5">
+                                <div>
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Explainable AI (XAI) Yield Factor Attribution</h4>
+                                    <p class="text-[11px] text-slate-500 font-medium">Why was {{ "%.0f"|format(prediction) }} kg harvest predicted?</p>
+                                </div>
+                                {% if confidence_interval %}
+                                <span class="bg-brand-100 text-brand-900 border border-brand-200 text-[11px] px-3 py-1 rounded-xl font-extrabold">
+                                    95% Confidence Interval: {{ confidence_interval }}
+                                </span>
+                                {% endif %}
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                {% for item in xai_features %}
+                                <div class="bg-white p-3 rounded-xl border border-slate-200/60 text-xs">
+                                    <div class="flex items-center justify-between font-bold text-slate-800 mb-1">
+                                        <span>{{ item.feature }}</span>
+                                        <span class="{% if item.direction == 'positive' %}text-emerald-600{% else %}text-amber-600{% endif %} font-extrabold">
+                                            {% if item.direction == 'positive' %}<i class="fa-solid fa-arrow-up text-[10px]"></i>{% else %}<i class="fa-solid fa-arrow-down text-[10px]"></i>{% endif %}
+                                            {{ item.impact }} kg
+                                        </span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500 font-medium">{{ item.desc }}</p>
                                 </div>
                                 {% endfor %}
                             </div>
                         </div>
                         {% endif %}
-                    </div>
-                </div>
 
-                <!-- Download Button (Outside of PDF content) -->
-                <div class="mt-6 flex justify-end">
-                    <button onclick="downloadPDF()" class="bg-gray-900 hover:bg-black text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2">
-                        <i class="fa-solid fa-file-pdf"></i> Download PDF Report
-                    </button>
+                        <!-- Agronomy Recommendations Section -->
+                        {% if recommendations %}
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Agronomy Recommendations
+                                </h3>
+                                <span class="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
+                                    {{ recommendations|length }} Key Steps
+                                </span>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                {% for rec in recommendations %}
+                                <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/60 flex items-start gap-4">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-800 bg-brand-100 px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
+                                        {{ rec.category }}
+                                    </span>
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-slate-900 mb-0.5">{{ rec.title }}</h4>
+                                        <p class="text-xs text-slate-600 font-medium leading-relaxed">{{ rec.detail }}</p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Real-Time Risk & Market Advisories Section -->
+                        {% if realtime_risks %}
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Real-Time Climate & Market Advisories
+                                </h3>
+                                <span class="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
+                                    {{ realtime_risks|length }} Alerts
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                {% for risk in realtime_risks %}
+                                <div class="p-4 rounded-2xl border transition-all space-y-3
+                                    {% if risk.type == 'danger' %} bg-red-50/80 border-red-200/90 text-red-950
+                                    {% elif risk.type == 'warning' %} bg-amber-50/80 border-amber-200/90 text-amber-950
+                                    {% elif risk.type == 'success' %} bg-emerald-50/80 border-emerald-200/90 text-emerald-950
+                                    {% else %} bg-blue-50/80 border-blue-200/90 text-blue-950 {% endif %}">
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="text-xs font-extrabold tracking-tight">{{ risk.title }}</h4>
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md
+                                            {% if risk.type == 'danger' %} bg-red-200 text-red-950
+                                            {% elif risk.type == 'warning' %} bg-amber-200 text-amber-950
+                                            {% elif risk.type == 'success' %} bg-emerald-200 text-emerald-950
+                                            {% else %} bg-blue-200 text-blue-950 {% endif %}">
+                                            {{ risk.type|upper }}
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="text-xs opacity-90 font-medium leading-relaxed">{{ risk.desc }}</p>
+                                    
+                                    <div class="bg-white/90 p-3 rounded-xl border border-black/5 text-xs">
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">Recommended Action:</div>
+                                        <div class="font-extrabold text-slate-900 text-xs leading-normal">{{ risk.action }}</div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Footer Attribution Bar -->
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
+                            <span>AgriPredict AI Engine v2.4</span>
+                            <span>Verified Agronomy Pipeline</span>
+                        </div>
+
+                    </div>
                 </div>
                 {% else %}
-                <div class="h-full flex flex-col items-center justify-center bg-white rounded-[2rem] border border-gray-100 border-dashed p-12 text-center">
-                    <div class="w-20 h-20 bg-brand-50 text-brand-300 rounded-full flex items-center justify-center text-4xl mb-6">
-                        <i class="fa-solid fa-robot"></i>
+                <!-- Empty Awaiting Parameters State -->
+                <div class="h-full flex flex-col items-center justify-center bg-white rounded-3xl border border-slate-100 border-dashed p-12 text-center min-h-[460px] shadow-sm">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-brand-50 to-emerald-100 text-brand-600 rounded-3xl flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-leaf"></i>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Awaiting Parameters</h3>
-                    <p class="text-gray-500 max-w-sm">Fill out the form on the left to generate an incredibly accurate AI prediction and tailored recommendations.</p>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Awaiting Parameters</h3>
+                    <p class="text-slate-500 max-w-sm font-medium text-sm leading-relaxed">Fill out your farm inputs on the left to calculate an AI yield prediction, regional demand forecast, and real-time risk advisories.</p>
                 </div>
                 {% endif %}
 
@@ -240,11 +441,10 @@
 
     <!-- Scripts -->
     <script>
-        // PDF Export functionality
         function downloadPDF() {
             const element = document.getElementById('report-content');
             const opt = {
-                margin:       1,
+                margin:       0.4,
                 filename:     'agripredict_yield_report.pdf',
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2 },
@@ -253,67 +453,52 @@
             html2pdf().set(opt).from(element).save();
         }
 
-        // Open-Meteo Weather API Integration
-        // Map common Indian regions to rough coordinates for demonstration
+        // Open-Meteo Weather API Coordinates for Indian States
         const regionCoordinates = {
-            "Punjab": { lat: 31.1471, lon: 75.3412 },
+            "Andhra Pradesh": { lat: 15.9129, lon: 79.7400 },
+            "Assam": { lat: 26.2006, lon: 92.9376 },
+            "Bihar": { lat: 25.0961, lon: 85.3131 },
+            "Gujarat": { lat: 22.2587, lon: 71.1924 },
             "Haryana": { lat: 29.0588, lon: 76.0856 },
-            "Uttar Pradesh": { lat: 26.8467, lon: 80.9462 },
+            "Karnataka": { lat: 15.3173, lon: 75.7139 },
+            "Kerala": { lat: 10.8505, lon: 76.2711 },
+            "Madhya Pradesh": { lat: 22.9734, lon: 78.6569 },
             "Maharashtra": { lat: 19.7515, lon: 75.7139 },
-            "Madhya Pradesh": { lat: 22.9734, lon: 78.6569 }
-            // Add more mappings as needed based on the dataset
+            "Odisha": { lat: 20.9517, lon: 85.0985 },
+            "Punjab": { lat: 31.1471, lon: 75.3412 },
+            "Rajasthan": { lat: 27.0238, lon: 74.2179 },
+            "Tamil Nadu": { lat: 11.1271, lon: 78.6569 },
+            "Telangana": { lat: 18.1124, lon: 79.0193 },
+            "Uttar Pradesh": { lat: 26.8467, lon: 80.9462 },
+            "West Bengal": { lat: 22.9868, lon: 87.8550 }
         };
 
         document.getElementById('Region').addEventListener('change', async function() {
             const region = this.value;
             const statusEl = document.getElementById('weather-status');
-            
-            // Default coords if region not mapped (New Delhi)
             let coords = regionCoordinates[region] || { lat: 28.6139, lon: 77.2090 };
             
-            statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Fetching live weather...';
+            statusEl.innerHTML = 'Fetching live weather for ' + region + '...';
             
             try {
-                // Fetch current weather from Open-Meteo (No API key required)
                 const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current_weather=true&daily=precipitation_sum&timezone=auto`);
                 const data = await response.json();
                 
                 if (data && data.current_weather) {
                     const temp = data.current_weather.temperature;
-                    // Mock rainfall based on precipitation if available, or just a realistic random for demo
                     const rain = data.daily && data.daily.precipitation_sum ? data.daily.precipitation_sum[0] : (Math.random() * 50 + 20).toFixed(1);
                     
                     document.getElementById('Temperature').value = temp;
                     document.getElementById('Rainfall').value = rain;
                     
-                    statusEl.innerHTML = `<i class="fa-solid fa-check-circle text-green-600"></i> Auto-filled live weather for ${region}`;
-                    statusEl.classList.replace('text-brand-600', 'text-green-600');
+                    statusEl.innerHTML = `Auto-filled live weather for ${region} (${temp}°C, ${rain} mm)`;
+                    statusEl.className = 'text-xs text-emerald-600 mt-2 font-bold';
                 }
             } catch (error) {
-                statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500"></i> Weather fetch failed. Please enter manually.';
-                statusEl.classList.replace('text-brand-600', 'text-red-500');
+                statusEl.innerHTML = 'Weather fetch offline. Enter values manually.';
+                statusEl.className = 'text-xs text-red-500 mt-2 font-bold';
             }
         });
     </script>
-    <!-- Hidden Google Translate Element & Scripts -->
-    <div id="google_translate_element"></div>
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,hi,kn,ta,te,mr',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-        function changeLanguage(langCode) {
-            var select = document.querySelector('.goog-te-combo');
-            if (select) {
-                select.value = langCode;
-                select.dispatchEvent(new Event('change'));
-            }
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 </body>
 </html>

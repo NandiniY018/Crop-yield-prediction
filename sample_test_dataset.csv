@@ -1,0 +1,11 @@
+CropType,Region,Season,SoilType,Rainfall (mm),Temperature (°C),FertilizerUsed (kg),PesticidesUsed (kg)
+Wheat,Punjab,Rabi,Loamy,125.0,22.5,150.0,10.5
+Rice,West Bengal,Kharif,Clayey,280.0,28.0,180.0,15.0
+Maize,Karnataka,Kharif,Red,140.0,26.5,130.0,8.0
+Cotton,Gujarat,Kharif,Black,95.0,31.0,160.0,22.0
+Sugarcane,Maharashtra,Kharif,Black,185.0,29.5,220.0,18.5
+Potato,Uttar Pradesh,Rabi,Loamy,110.0,18.0,140.0,12.0
+Barley,Rajasthan,Rabi,Sandy,45.0,24.0,90.0,6.5
+Tomato,Andhra Pradesh,Rabi,Loamy,150.0,27.0,175.0,14.0
+Soybean,Madhya Pradesh,Kharif,Black,135.0,26.0,120.0,9.0
+Tea,Assam,Kharif,Loamy,310.0,25.0,200.0,11.0
